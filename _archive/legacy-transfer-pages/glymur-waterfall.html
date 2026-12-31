@@ -1,0 +1,724 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glymur Waterfall Transfers | Iceland Transfer</title>
+<meta name="description" content="Book a private transfer from Glymur Waterfall to Keflavik Airport, Reykjavik or Skarfabakki Harbour with Iceland Transfer."><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet"><style>
+*{box-sizing:border-box;margin:0;padding:0}:root{
+--green:#465b45;
+--deep-green:#293c2e;
+--cream:#f5f1e8;
+--gold:#b99b61;
+--white:#fffdf9;
+--text:#303a31;
+--muted:#777d74;
+}
+
+html{scroll-behavior:smooth}
+
+body{
+font-family:'DM Sans',sans-serif;
+color:var(--text);
+background:var(--white);
+line-height:1.6;
+}
+
+a{text-decoration:none;color:inherit}
+
+.container{
+width:min(1160px,90%);
+margin:auto;
+}
+
+/* HEADER */
+header{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+z-index:20;
+background:transparent!important;
+backdrop-filter:none!important;
+-webkit-backdrop-filter:none!important;
+}
+
+.navbar{
+min-height:88px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:25px;
+}
+
+.logo img{
+width:175px;
+max-height:65px;
+object-fit:contain;
+}
+
+.nav-links{
+display:flex;
+align-items:center;
+gap:25px;
+color:#fff;
+font-size:13px;
+font-weight:600;
+}
+
+.nav-links a{transition:.25s}
+.nav-links a:hover{color:var(--gold)}
+
+.nav-book{
+background:var(--gold);
+color:#fff!important;
+padding:12px 21px;
+border-radius:4px;
+}
+
+.menu-toggle{
+display:none;
+border:0;
+background:none;
+color:white;
+font-size:29px;
+cursor:pointer;
+}
+
+/* HERO - NO OVERLAY / NO BLUR */
+.hero{
+min-height:510px;
+height:510px;
+position:relative;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+
+background-image:url('images/Glymur-Waterfall.jpg')!important;
+background-size:cover!important;
+background-position:center center!important;
+background-repeat:no-repeat!important;
+
+filter:none!important;
+opacity:1!important;
+}
+
+.hero::before,
+.hero::after{
+content:none!important;
+display:none!important;
+background:none!important;
+filter:none!important;
+opacity:0!important;
+}
+
+.hero-content{
+position:relative;
+z-index:2;
+color:#fff;
+width:min(850px,90%);
+padding-top:65px;
+}
+
+.hero-label{
+color:#e4d0a6;
+text-transform:uppercase;
+letter-spacing:4px;
+font-size:12px;
+font-weight:700;
+margin-bottom:15px;
+}
+
+.hero h1{
+font-family:'Cormorant Garamond',serif;
+font-size:clamp(48px,7vw,78px);
+line-height:1.05;
+font-weight:600;
+text-shadow:0 2px 8px rgba(0,0,0,.35);
+}
+
+.hero-content p{
+margin:18px auto 0;
+max-width:650px;
+font-size:15px;
+color:#fff;
+text-shadow:0 2px 7px rgba(0,0,0,.45);
+}
+
+.hero-wave{
+position:absolute;
+bottom:-1px;
+left:0;
+width:100%;
+height:95px;
+display:block;
+z-index:3;
+}
+
+.hero-wave path{fill:var(--white)}
+
+/* INTRO */
+.intro{
+padding:55px 0 65px;
+text-align:center;
+}
+
+.eyebrow{
+color:var(--gold);
+text-transform:uppercase;
+letter-spacing:3px;
+font-size:11px;
+font-weight:700;
+margin-bottom:13px;
+}
+
+.section-title{
+font-family:'Cormorant Garamond',serif;
+font-size:clamp(35px,5vw,49px);
+line-height:1.15;
+color:var(--deep-green);
+font-weight:600;
+}
+
+.intro-copy{
+max-width:790px;
+margin:19px auto 0;
+color:var(--muted);
+font-size:14px;
+line-height:1.9;
+}
+
+.route-summary{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:14px;
+margin-top:28px;
+}
+
+.summary-item{
+background:var(--cream);
+border:1px solid #e8e1d4;
+padding:12px 22px;
+border-radius:5px;
+color:var(--deep-green);
+font-size:13px;
+font-weight:600;
+}
+
+/* ROUTES */
+.routes-section{
+background:#f8f6f0;
+padding:75px 0 85px;
+}
+
+.section-heading{
+text-align:center;
+margin-bottom:42px;
+}
+
+.section-heading p{
+color:var(--muted);
+font-size:14px;
+margin-top:12px;
+}
+
+.routes-grid{
+display:grid;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:25px;
+}
+
+.route-card{
+background:var(--white);
+border:1px solid #e9e5dc;
+border-radius:7px;
+overflow:hidden;
+transition:transform .25s,box-shadow .25s;
+}
+
+.route-card:hover{
+transform:translateY(-5px);
+box-shadow:0 14px 35px rgba(41,60,46,.10);
+}
+
+.route-image{
+width:100%;
+height:195px;
+object-fit:cover;
+display:block;
+}
+
+.route-content{padding:24px}
+
+.route-content h3{
+font-family:'Cormorant Garamond',serif;
+font-size:27px;
+color:var(--deep-green);
+line-height:1.2;
+}
+
+.route-meta{
+display:flex;
+flex-wrap:wrap;
+gap:15px;
+margin:13px 0;
+color:var(--muted);
+font-size:12px;
+}
+
+.route-description{
+color:#747a71;
+font-size:13px;
+line-height:1.75;
+min-height:68px;
+}
+
+.price-title{
+font-size:11px;
+font-weight:700;
+text-transform:uppercase;
+letter-spacing:1.5px;
+color:var(--gold);
+margin:20px 0 10px;
+}
+
+.price-list{
+display:grid;
+gap:8px;
+}
+
+.price-row{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+padding-bottom:8px;
+border-bottom:1px solid #eeeae2;
+font-size:13px;
+}
+
+.price-row span:first-child{color:#777d74}
+.price-row strong{color:var(--deep-green);font-size:14px}
+.unavailable{color:#a0a39c!important;font-weight:500}
+
+.book-btn{
+display:block;
+text-align:center;
+margin-top:22px;
+padding:13px 15px;
+background:var(--green);
+color:white;
+border-radius:4px;
+font-size:12px;
+font-weight:700;
+letter-spacing:1px;
+text-transform:uppercase;
+transition:.25s;
+}
+
+.book-btn:hover{background:var(--deep-green)}
+
+/* DESTINATION INFO */
+.destination-info{padding:75px 0}
+
+.info-layout{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:55px;
+align-items:center;
+}
+
+.info-layout img{
+width:100%;
+height:390px;
+object-fit:cover;
+border-radius:6px;
+}
+
+.info-text h2{
+font-family:'Cormorant Garamond',serif;
+font-size:42px;
+line-height:1.15;
+color:var(--deep-green);
+margin-bottom:18px;
+}
+
+.info-text p{
+color:var(--muted);
+font-size:14px;
+line-height:1.9;
+margin-bottom:14px;
+}
+
+/* CTA */
+.cta{
+position:relative;
+padding:85px 20px;
+text-align:center;
+color:white;
+background:
+linear-gradient(rgba(32,51,38,.78),rgba(32,51,38,.78)),
+url('images/iceland-road.jpg') center/cover no-repeat;
+}
+
+.cta h2{
+font-family:'Cormorant Garamond',serif;
+font-size:clamp(36px,5vw,52px);
+margin-bottom:12px;
+}
+
+.cta p{
+font-size:14px;
+color:#f0eee7;
+margin-bottom:25px;
+}
+
+.cta a{
+display:inline-block;
+padding:14px 27px;
+background:var(--gold);
+color:white;
+border-radius:4px;
+font-size:12px;
+font-weight:700;
+letter-spacing:1px;
+}
+
+/* FOOTER */
+footer{
+background:var(--deep-green);
+color:#eee;
+padding:60px 0 22px;
+}
+
+.footer-grid{
+display:grid;
+grid-template-columns:1.5fr 1fr 1fr 1fr;
+gap:35px;
+padding-bottom:40px;
+}
+
+.footer-logo{
+width:165px;
+max-height:65px;
+object-fit:contain;
+margin-bottom:17px;
+}
+
+.footer-about p{
+color:#c7cec4;
+font-size:13px;
+line-height:1.8;
+max-width:280px;
+}
+
+footer h4{
+color:#e1c795;
+font-size:12px;
+letter-spacing:1.5px;
+text-transform:uppercase;
+margin-bottom:18px;
+}
+
+.footer-links{
+display:grid;
+gap:10px;
+}
+
+.footer-links a{
+color:#d5dbd2;
+font-size:12px;
+transition:.2s;
+}
+
+.footer-links a:hover{color:var(--gold)}
+
+.footer-bottom{
+border-top:1px solid rgba(255,255,255,.13);
+padding-top:20px;
+text-align:center;
+color:#bfc8bd;
+font-size:11px;
+}
+
+/* RESPONSIVE */
+@media(max-width:1000px){
+.nav-links{gap:14px;font-size:12px}
+.routes-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.footer-grid{grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:760px){
+.navbar{min-height:75px}
+.logo img{width:145px}
+.menu-toggle{display:block}
+
+.nav-links{
+display:none;
+position:absolute;
+top:75px;
+left:0;
+width:100%;
+background:var(--deep-green);
+padding:22px 5%;
+flex-direction:column;
+align-items:flex-start;
+gap:17px;
+}
+
+.nav-links.active{display:flex}
+
+.hero{height:470px;min-height:470px}
+.hero-wave{height:75px}
+.intro{padding:40px 0 50px}
+.routes-section{padding:55px 0}
+.routes-grid{grid-template-columns:1fr}
+.route-description{min-height:0}
+.info-layout{grid-template-columns:1fr;gap:28px}
+.info-layout img{height:280px}
+.info-text h2{font-size:36px}
+.footer-grid{grid-template-columns:1fr 1fr;gap:30px}
+}
+
+@media(max-width:440px){
+.footer-grid{grid-template-columns:1fr}
+.summary-item{width:100%}
+.route-content{padding:20px}
+}
+</style>
+
+<style id="site-directory-styles">
+.site-directory{background:#f5f1e8;padding:42px 24px;margin:0;color:#293c2e;border-top:1px solid rgba(41,60,46,.12)}
+.site-directory-inner{max-width:1200px;margin:0 auto}
+.site-directory-heading{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:24px;flex-wrap:wrap}
+.site-directory-kicker{display:block;color:#9b8050;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px}
+.site-directory h2{font-family:Georgia,serif;font-weight:500;font-size:clamp(26px,3vw,38px);color:#293c2e;margin:0}
+.site-directory-intro{font-size:13px;color:#667267;margin:8px 0 0;line-height:1.7}
+.site-directory-groups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.site-directory-group{background:#fffdf9;border:1px solid rgba(41,60,46,.1);border-radius:12px;padding:18px 18px 16px;min-width:0}
+.site-directory-group h3{font-family:Georgia,serif;font-size:20px;font-weight:500;color:#465b45;margin:0 0 13px;padding-bottom:10px;border-bottom:1px solid #e8e4da}
+.site-directory-group a{display:block;color:#536354;text-decoration:none;font-size:13px;line-height:1.45;padding:5px 0;transition:color .2s,transform .2s}
+.site-directory-group a:hover{color:#a1834c;transform:translateX(3px)}
+.site-directory-shortcut{position:fixed;right:20px;bottom:20px;z-index:9999;background:#293c2e;color:#fffdf9!important;text-decoration:none!important;padding:12px 17px;border-radius:30px;font:600 12px/1.2 Arial,sans-serif;letter-spacing:.2px;box-shadow:0 5px 22px rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.2)}
+.site-directory-shortcut:hover{background:#465b45}
+@media(max-width:950px){.site-directory-groups{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.site-directory{padding:32px 16px}.site-directory-groups{grid-template-columns:1fr}.site-directory-group{padding:16px}.site-directory-shortcut{right:12px;bottom:12px;padding:11px 14px;font-size:11px}}
+</style></head><body><header>
+ <div class="container navbar">  <a href="index.html" class="logo">
+   <img src="images/logo.jpg" alt="Iceland Transfer">
+  </a><button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>  <nav class="nav-links" id="navLinks">
+   <a href="index.html">Home</a>
+   <a href="about.html">About</a>
+   <a href="transfers.html">Transfers</a>
+   <a href="airport-transportation.html">Airport</a>
+   <a href="keflavik-shuttle.html">Keflavik</a>
+   <a href="reykjavik-shuttle.html">Reykjavik</a>
+   <a href="index.html#experiences">Tours</a>
+   <a href="contact.html">Contact</a>
+   <a href="booking.html" class="nav-book">Book Now</a>
+  </nav> </div>
+</header><main><section class="hero"> <div class="hero-content">
+  <div class="hero-label">West Iceland · Private Transfers</div>
+  <h1>Glymur Waterfall</h1>
+  <p>Discover one of Iceland's most spectacular waterfalls and enjoy a comfortable private transfer to your next destination.</p>
+ </div> <svg class="hero-wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0,55 C180,115 350,105 520,65 C700,20 850,20 1030,65 C1190,105 1320,100 1440,55 L1440,120 L0,120 Z"></path>
+ </svg></section><section class="intro">
+ <div class="container">  <div class="eyebrow">Explore West Iceland</div>
+  <h2 class="section-title">Your Journey From Glymur</h2>  <p class="intro-copy">
+   Located in the beautiful Hvalfjörður area, Glymur is a dramatic waterfall surrounded by a deep canyon and striking mountain scenery. Standing approximately 198 metres high, it is one of Iceland's most impressive natural landmarks. Choose your destination below and travel in comfort with Iceland Transfer.
+  </p>  <div class="route-summary">
+   <div class="summary-item">198 m Waterfall</div>
+   <div class="summary-item">Hvalfjörður · West Iceland</div>
+   <div class="summary-item">Private Transfers</div>
+  </div> </div>
+</section><section class="routes-section">
+ <div class="container">  <div class="section-heading">
+   <div class="eyebrow">Private Transportation</div>
+   <h2 class="section-title">Available Transfer Routes</h2>
+   <p>Select your destination to continue with your booking.</p>
+  </div>  <div class="routes-grid">   <article class="route-card">
+    <img class="route-image" src="images/Keflavik-Airport.jpg" alt="Keflavik International Airport"><div class="route-content">
+ <h3>Keflavík Airport</h3> <div class="route-meta">
+  <span>113 km</span>
+  <span>1 hour 34 minutes</span>
+ </div> <p class="route-description">
+  Travel from Glymur Waterfall to Keflavík International Airport with a private vehicle and a professional driver.
+ </p> <div class="price-title">Vehicle Prices</div> <div class="price-list">
+  <div class="price-row"><span>Private Standard</span><strong class="unavailable">Unavailable</strong></div>
+  <div class="price-row"><span>Private Comfort</span><strong>€290</strong></div>
+  <div class="price-row"><span>Private SUV</span><strong>€324</strong></div>
+  <div class="price-row"><span>Private Van</span><strong>€403</strong></div>
+ </div><a class="book-btn" href="booking.html?routeOrigin=Glymur%20Waterfall&routeDestination=Keflavik%2FKEF%20Airport">Book This Transfer</a>
+
+</div>   </article>   <article class="route-card">
+    <img class="route-image" src="images/Reykjavik.jpg" alt="Reykjavik city"><div class="route-content">
+ <h3>Reykjavík</h3> <div class="route-meta">
+  <span>71 km</span>
+  <span>1 hour 6 minutes</span>
+ </div> <p class="route-description">
+  Enjoy a convenient private transfer from Glymur Waterfall to Reykjavík, Iceland's vibrant capital city.
+ </p> <div class="price-title">Vehicle Prices</div> <div class="price-list">
+  <div class="price-row"><span>Private Standard</span><strong class="unavailable">Unavailable</strong></div>
+  <div class="price-row"><span>Private Comfort</span><strong>€179</strong></div>
+  <div class="price-row"><span>Private SUV</span><strong>€198</strong></div>
+  <div class="price-row"><span>Private Van</span><strong>€250</strong></div>
+ </div><a class="book-btn" href="booking.html?routeOrigin=Glymur%20Waterfall&routeDestination=Reykjavik">Book This Transfer</a>
+
+</div>   </article>   <article class="route-card">
+    <img class="route-image" src="images/Skarfabakki-Harbour.jpg" alt="Skarfabakki Harbour"><div class="route-content">
+ <h3>Skarfabakki Harbour</h3> <div class="route-meta">
+  <span>69 km</span>
+  <span>1 hour 3 minutes</span>
+ </div> <p class="route-description">
+  Reach Skarfabakki Harbour comfortably with a private transfer from Glymur Waterfall.
+ </p> <div class="price-title">Vehicle Prices</div> <div class="price-list">
+  <div class="price-row"><span>Private Standard</span><strong class="unavailable">Unavailable</strong></div>
+  <div class="price-row"><span>Private Comfort</span><strong>€174</strong></div>
+  <div class="price-row"><span>Private SUV</span><strong>€192</strong></div>
+  <div class="price-row"><span>Private Van</span><strong>€243</strong></div>
+ </div><a class="book-btn" href="booking.html?routeOrigin=Glymur%20Waterfall&routeDestination=Skarfabakki%20Harbour">Book This Transfer</a>
+
+</div>   </article>  </div>
+ </div>
+</section><section class="destination-info">
+ <div class="container info-layout">  <img src="images/Glymur-Waterfall.jpg" alt="Glymur Waterfall in Hvalfjordur">  <div class="info-text">
+   <div class="eyebrow">A Natural Icelandic Wonder</div>
+   <h2>Discover the Beauty of Glymur</h2>   <p>
+    Glymur is located in Botnsdalur valley at the end of Hvalfjörður in West Iceland. The waterfall plunges approximately 198 metres into a spectacular canyon, creating one of the region's most memorable landscapes.
+   </p>   <p>
+    The hike to Glymur is challenging and usually takes around 3–4 hours round trip. The trail includes steep slopes, rocky sections and a seasonal river crossing.
+   </p>   <p>
+    Hiking conditions can be dangerous during winter. Always check local trail and weather conditions before setting out, and make sure you have suitable equipment and experience.
+   </p>
+  </div> </div>
+</section><section class="cta">
+ <div class="container">
+  <h2>Ready for Your Iceland Journey?</h2>
+  <p>Travel comfortably with Iceland Transfer. Choose your route and book your private ride today.</p>
+  <a href="booking.html">BOOK YOUR TRANSFER</a>
+ </div>
+</section></main><section class="site-directory" id="site-directory" aria-label="Explore all website pages"><div class="site-directory-inner">
+<div class="site-directory-heading"><div><span class="site-directory-kicker">ICELAND TRANSFER · EXPLORE</span><h2>Explore All Pages</h2><p class="site-directory-intro">Browse all destinations and information pages across Iceland.</p></div></div>
+<div class="site-directory-groups">
+<div class="site-directory-group"><h3>Main Pages</h3>
+<a href="index.html">Home</a>
+<a href="about.html">About Us</a>
+<a href="transfers.html">Transfers</a>
+<a href="airport-transportation.html">Airport Transportation</a>
+<a href="keflavik-shuttle.html">Keflavík Shuttle</a>
+<a href="reykjavik-shuttle.html">Reykjavík Shuttle</a>
+<a href="contact.html">Contact</a>
+</div>
+<div class="site-directory-group"><h3>Reykjavík & Nearby</h3>
+<a href="reykjavik-shuttle.html">Reykjavík Shuttle</a>
+<a href="keflavik-shuttle.html">Keflavík Shuttle</a>
+<a href="blue-lagoon.html">Blue Lagoon</a>
+<a href="sky-lagoon.html">Sky Lagoon</a>
+<a href="skarfabakki-harbour.html">Skarfabakki Harbour</a>
+<a href="hanfnarfjordur.html">Hafnarfjörður</a>
+<a href="gardabaer.html">Garðabær</a>
+<a href="mosfellsbaer.html">Mosfellsbær</a>
+<a href="hvammsvik.html">Hvammsvík</a>
+</div>
+<div class="site-directory-group"><h3>South Iceland</h3>
+<a href="selfoss.html">Selfoss</a>
+<a href="hveragerdi.html">Hveragerði</a>
+<a href="fludir.html">Flúðir</a>
+<a href="hella.html">Hella</a>
+<a href="secert-lagoon.html">Secret Lagoon</a>
+<a href="vik-i-myrdal.html">Vík í Mýrdal</a>
+<a href="reynisfjara-beach.html">Reynisfjara Beach</a>
+<a href="fjadrargljufur-canyon.html">Fjaðrárgljúfur Canyon</a>
+<a href="jokulsarlon.html">Jökulsárlón</a>
+<a href="hofn.html">Höfn</a>
+<a href="vestrahorn.html">Vestrahorn</a>
+<a href="landeyjahofn.html">Landeyjahöfn</a>
+<a href="landmannalaugar.html">Landmannalaugar</a>
+</div>
+<div class="site-directory-group"><h3>West Iceland & Westfjords</h3>
+<a href="akranes.html">Akranes</a>
+<a href="borgarnes.html">Borgarnes</a>
+<a href="reykholt.html">Reykholt</a>
+<a href="husafell.html">Húsafell</a>
+<a href="glymur-waterfall.html">Glymur Waterfall</a>
+<a href="grundarfjordur.html">Grundarfjörður</a>
+<a href="olafsvik.html">Ólafsvík</a>
+<a href="isafjordur.html">Ísafjörður</a>
+</div>
+<div class="site-directory-group"><h3>North Iceland</h3>
+<a href="blonduos.html">Blönduós</a>
+<a href="akureyri.html">Akureyri</a>
+<a href="godafoss.html">Goðafoss</a>
+<a href="lake-myvatn.html">Lake Mývatn</a>
+<a href="husavik.html">Húsavík</a>
+<a href="asbyrgi.html">Ásbyrgi</a>
+<a href="dettifoss.html">Dettifoss</a>
+</div>
+<div class="site-directory-group"><h3>East Iceland</h3>
+<a href="egilsstadir.html">Egilsstaðir</a>
+<a href="fjarabyggd.html">Fjarðabyggð</a>
+<a href="breiddalsvik.html">Breiðdalsvík</a>
+<a href="studlagil-canyon.html">Stuðlagil Canyon</a>
+</div>
+<div class="site-directory-group"><h3>Other Destinations</h3>
+<a href="gullfoss.html">Gullfoss</a>
+<a href="thingvellir.html">Þingvellir</a>
+</div>
+</div></div></section>
+<footer>
+ <div class="container">  <div class="footer-grid">   <div class="footer-about">
+    <img class="footer-logo" src="images/logo.jpg" alt="Iceland Transfer">
+    <p>
+     Your Journey, Our Drive. Discover Iceland with comfortable private transfers and professional transportation services.
+    </p>
+   </div>   <div>
+    <h4>Quick Links</h4>
+    <div class="footer-links">
+     <a href="index.html">Home</a>
+     <a href="about.html">About Us</a>
+     <a href="transfers.html">Transfers</a>
+     <a href="airport-transportation.html">Airport Transportation</a>
+     <a href="contact.html">Contact</a>
+     <a href="booking.html">Book Now</a>
+    </div>
+   </div>   <div>
+    <h4>Popular Destinations</h4>
+    <div class="footer-links">
+     <a href="blue-lagoon.html">Blue Lagoon</a>
+     <a href="gullfoss.html">Gullfoss</a>
+     <a href="thingvellir.html">Þingvellir</a>
+     <a href="reykjavik-shuttle.html">Reykjavík</a>
+     <a href="glymur-waterfall.html">Glymur Waterfall</a>
+     <a href="index.html#experiences">South Coast</a>
+    </div>
+   </div>   <div>
+    <h4>Our Tours</h4>
+    <div class="footer-links">
+     <a href="index.html#experiences">Northern Lights</a>
+     <a href="index.html#experiences">Golden Circle</a>
+     <a href="index.html#experiences">South Coast Tour</a>
+     <a href="contact.html">Get in Touch</a>
+    </div>
+   </div>  </div>  <div class="footer-bottom">
+   © 2026 Iceland Transfer. All Rights Reserved.
+  </div> </div>
+</footer><script>
+const menuToggle=document.getElementById('menuToggle');
+const navLinks=document.getElementById('navLinks');menuToggle.addEventListener('click',()=>{
+navLinks.classList.toggle('active');
+menuToggle.textContent=navLinks.classList.contains('active')?'✕':'☰';
+});
+
+navLinks.querySelectorAll('a').forEach(link=>{
+link.addEventListener('click',()=>{
+navLinks.classList.remove('active');
+menuToggle.textContent='☰';
+});
+});
+</script><a class="site-directory-shortcut" href="#site-directory" aria-label="Explore all pages">Explore All Pages</a>
+
+</body>
+</html>

@@ -1,0 +1,1303 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Transfers | Iceland Transfer</title>
+<meta name="description" content="Discover private airport transfers, comfortable transportation and private journeys across Iceland with Iceland Transfer."><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css"><style>/* =========================================
+GENERAL
+========================================= */
+
+.transfers-page {
+background: #f5f1e8;
+color: #293c2e;
+font-family: 'DM Sans', sans-serif;
+}
+
+.transfers-page * {
+box-sizing: border-box;
+}
+
+.transfers-page img {
+display: block;
+max-width: 100%;
+}
+
+.transfers-page a {
+text-decoration: none;
+}
+
+.transfers-container {
+width: 100%;
+max-width: 1180px;
+margin: auto;
+}
+
+.transfers-label {
+display: block;
+color: #b99b61;
+font-size: 10px;
+letter-spacing: 3px;
+text-transform: uppercase;
+margin-bottom: 15px;
+}
+
+.transfers-title {
+font-family: 'Cormorant Garamond', serif;
+font-size: clamp(36px, 4vw, 49px);
+line-height: 1.08;
+font-weight: 500;
+color: #293c2e;
+margin-bottom: 20px;
+}
+
+.transfers-title em {
+color: #a88a50;
+font-weight: 400;
+}
+
+.transfers-text {
+color: #737b70;
+font-size: 13px;
+line-height: 1.95;
+margin-bottom: 14px;
+}
+
+/* =========================================
+HEADER + HERO
+========================================= */
+
+.transfers-hero-section {
+min-height: 470px;
+position: relative;
+
+background:
+    linear-gradient(
+        rgba(20,35,25,.35),
+        rgba(20,35,25,.68)
+    ),
+    url('images/Selfoss.jpg') center/cover no-repeat;
+
+}
+
+.transfers-header {
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+z-index: 20;
+background: transparent;
+}
+
+.transfers-nav-container {
+max-width: 1250px;
+margin: auto;
+padding: 12px 5%;
+
+display: flex;
+align-items: center;
+justify-content: space-between;
+
+}
+
+.transfers-logo img {
+width: 105px;
+max-height: 65px;
+object-fit: contain;
+}
+
+.transfers-navigation {
+display: flex;
+align-items: center;
+gap: 27px;
+}
+
+.transfers-navigation a {
+color: #fffdf9;
+font-size: 13px;
+transition: .3s;
+}
+
+.transfers-navigation a:hover,
+.transfers-navigation a.active {
+color: #d7bd85;
+}
+
+.transfers-navigation .nav-book {
+background: #b99b61;
+color: #fffdf9;
+padding: 12px 23px;
+}
+
+.transfers-navigation .nav-book:hover {
+background: #fffdf9;
+color: #293c2e;
+}
+
+.transfers-menu-toggle {
+display: none;
+color: white;
+background: transparent;
+border: 0;
+font-size: 27px;
+cursor: pointer;
+}
+
+.transfers-hero-content {
+min-height: 470px;
+padding: 120px 20px 85px;
+
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+text-align: center;
+
+}
+
+.transfers-hero-content h1 {
+font-family: 'Cormorant Garamond', serif;
+color: white;
+font-size: clamp(48px, 7vw, 76px);
+line-height: 1;
+font-weight: 500;
+margin-bottom: 20px;
+}
+
+.transfers-hero-content h1 span {
+color: #d7bd85;
+font-style: italic;
+}
+
+.transfers-hero-content p {
+max-width: 590px;
+color: rgba(255,255,255,.9);
+font-size: 14px;
+line-height: 1.9;
+}
+
+/* Wavy bottom */
+
+.transfers-hero-section::after {
+content: "";
+position: absolute;
+bottom: -1px;
+left: 0;
+width: 100%;
+height: 80px;
+z-index: 5;
+pointer-events: none;
+
+background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath fill='%23f5f1e8' d='M0 48 C180 90 300 12 480 45 S780 92 960 48 S1260 10 1440 55 L1440 120 L0 120 Z'/%3E%3C/svg%3E");
+
+background-size: 100% 100%;
+background-repeat: no-repeat;
+
+}
+
+/* =========================================
+INTRO
+========================================= */
+
+.transfers-intro {
+padding: 65px 7% 75px;
+text-align: center;
+}
+
+.transfers-intro-content {
+max-width: 720px;
+margin: auto;
+}
+
+/* =========================================
+SERVICE CARDS
+========================================= */
+
+.transfers-services {
+padding: 15px 7% 90px;
+}
+
+.transfers-section-heading {
+text-align: center;
+max-width: 680px;
+margin: 0 auto 45px;
+}
+
+.transfers-services-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 25px;
+}
+
+.transfers-service-card {
+background: #fffdf9;
+box-shadow: 0 15px 35px rgba(30,48,36,.08);
+overflow: hidden;
+transition: .35s;
+}
+
+.transfers-service-card:hover {
+transform: translateY(-7px);
+}
+
+.transfers-service-image {
+height: 245px;
+position: relative;
+overflow: hidden;
+}
+
+.transfers-service-image img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+transition: transform .7s ease;
+}
+
+.transfers-service-card:hover .transfers-service-image img {
+transform: scale(1.06);
+}
+
+.transfers-service-content {
+padding: 27px 25px 30px;
+}
+
+.transfers-service-content h3 {
+font-family: 'Cormorant Garamond', serif;
+font-size: 27px;
+font-weight: 500;
+color: #293c2e;
+margin-bottom: 12px;
+}
+
+.transfers-service-content p {
+color: #737b70;
+font-size: 12px;
+line-height: 1.9;
+min-height: 92px;
+margin-bottom: 20px;
+}
+
+.transfers-card-link {
+display: inline-block;
+color: #a88a50;
+font-size: 11px;
+font-weight: 600;
+letter-spacing: .5px;
+border-bottom: 1px solid #b99b61;
+padding-bottom: 6px;
+transition: .3s;
+}
+
+.transfers-card-link:hover {
+color: #293c2e;
+}
+
+/* =========================================
+WHY CHOOSE US
+========================================= */
+
+.transfers-benefits {
+background: #293c2e;
+padding: 85px 7%;
+}
+
+.transfers-benefits-heading {
+text-align: center;
+max-width: 680px;
+margin: 0 auto 45px;
+}
+
+.transfers-benefits .transfers-title {
+color: #fffdf9;
+}
+
+.transfers-benefits .transfers-label {
+color: #d7bd85;
+}
+
+.transfers-benefits .transfers-text {
+color: rgba(255,255,255,.72);
+}
+
+.transfers-benefits-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 22px;
+}
+
+.transfers-benefit-card {
+padding: 30px 25px;
+border: 1px solid rgba(215,189,133,.25);
+background: rgba(255,255,255,.035);
+transition: .3s;
+}
+
+.transfers-benefit-card:hover {
+background: rgba(255,255,255,.08);
+border-color: #b99b61;
+}
+
+.transfers-benefit-number {
+font-family: 'Cormorant Garamond', serif;
+font-size: 36px;
+color: #d7bd85;
+margin-bottom: 12px;
+}
+
+.transfers-benefit-card h3 {
+font-family: 'Cormorant Garamond', serif;
+font-size: 25px;
+color: #fffdf9;
+font-weight: 500;
+margin-bottom: 10px;
+}
+
+.transfers-benefit-card p {
+color: rgba(255,255,255,.68);
+font-size: 12px;
+line-height: 1.9;
+}
+
+/* =========================================
+VEHICLES SECTION
+========================================= */
+
+.transfers-vehicles {
+padding: 85px 7%;
+background: #fffdf9;
+}
+
+.transfers-vehicles-heading {
+text-align: center;
+max-width: 680px;
+margin: 0 auto 40px;
+}
+
+.transfers-vehicles-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 22px;
+}
+
+.transfers-vehicle-card {
+background: #f5f1e8;
+padding: 30px 25px;
+text-align: center;
+border-bottom: 2px solid #b99b61;
+}
+
+.transfers-vehicle-number {
+font-family: 'Cormorant Garamond', serif;
+font-size: 35px;
+color: #b99b61;
+margin-bottom: 12px;
+}
+
+.transfers-vehicle-card h3 {
+font-family: 'Cormorant Garamond', serif;
+font-size: 25px;
+font-weight: 500;
+color: #293c2e;
+margin-bottom: 12px;
+}
+
+.transfers-vehicle-card p {
+color: #737b70;
+font-size: 12px;
+line-height: 1.9;
+margin-bottom: 18px;
+}
+
+.transfers-vehicle-card a {
+display: inline-block;
+color: #a88a50;
+font-size: 11px;
+font-weight: 600;
+border-bottom: 1px solid #b99b61;
+padding-bottom: 5px;
+}
+
+/* =========================================
+PROCESS
+========================================= */
+
+.transfers-process {
+padding: 85px 7%;
+}
+
+.transfers-process-heading {
+text-align: center;
+max-width: 650px;
+margin: 0 auto 45px;
+}
+
+.transfers-process-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 25px;
+}
+
+.transfers-process-card {
+text-align: center;
+padding: 25px 20px;
+}
+
+.transfers-process-number {
+width: 55px;
+height: 55px;
+margin: 0 auto 20px;
+border: 1px solid #b99b61;
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+
+color: #a88a50;
+font-family: 'Cormorant Garamond', serif;
+font-size: 25px;
+
+}
+
+.transfers-process-card h3 {
+font-family: 'Cormorant Garamond', serif;
+font-size: 25px;
+font-weight: 500;
+color: #293c2e;
+margin-bottom: 10px;
+}
+
+.transfers-process-card p {
+color: #737b70;
+font-size: 12px;
+line-height: 1.9;
+}
+
+/* =========================================
+BOOKING BANNER
+========================================= */
+
+.transfers-banner {
+min-height: 330px;
+position: relative;
+display: flex;
+align-items: center;
+justify-content: center;
+text-align: center;
+padding: 65px 20px;
+
+background:
+    linear-gradient(
+        rgba(25,40,29,.45),
+        rgba(25,40,29,.78)
+    ),
+    url('images/mountain-road.jpg') center/cover no-repeat;
+
+}
+
+.transfers-banner::before {
+content: "";
+position: absolute;
+inset: 15px;
+border: 1px solid rgba(215,189,133,.45);
+pointer-events: none;
+}
+
+.transfers-banner-content {
+position: relative;
+z-index: 2;
+max-width: 650px;
+}
+
+.transfers-banner h2 {
+color: #fffdf9;
+font-family: 'Cormorant Garamond', serif;
+font-size: clamp(38px, 5vw, 56px);
+font-weight: 500;
+margin-bottom: 15px;
+}
+
+.transfers-banner p {
+color: rgba(255,255,255,.85);
+font-size: 13px;
+line-height: 1.9;
+margin-bottom: 24px;
+}
+
+.transfers-button {
+display: inline-block;
+background: #b99b61;
+color: #fffdf9;
+padding: 14px 30px;
+font-size: 11px;
+letter-spacing: 1px;
+transition: .3s;
+}
+
+.transfers-button:hover {
+background: #fffdf9;
+color: #293c2e;
+}
+
+/* =========================================
+FOOTER
+========================================= */
+
+.transfers-footer {
+background: #1e3024;
+color: #fffdf9;
+padding: 50px 7% 0;
+}
+
+.transfers-footer-grid {
+max-width: 1180px;
+margin: auto;
+display: grid;
+grid-template-columns: 1.4fr 1fr 1fr 1fr;
+gap: 35px;
+padding-bottom: 38px;
+}
+
+.transfers-footer-brand img {
+width: 105px;
+max-height: 65px;
+object-fit: contain;
+margin-bottom: 15px;
+}
+
+.transfers-footer-brand p {
+color: rgba(255,255,255,.65);
+font-size: 12px;
+line-height: 1.8;
+max-width: 240px;
+}
+
+.transfers-footer-column h3 {
+font-family: 'Cormorant Garamond', serif;
+font-size: 21px;
+color: #d7bd85;
+margin-bottom: 16px;
+font-weight: 500;
+}
+
+.transfers-footer-column a {
+display: block;
+color: rgba(255,255,255,.7);
+font-size: 11px;
+margin-bottom: 12px;
+transition: .3s;
+}
+
+.transfers-footer-column a:hover {
+color: #d7bd85;
+}
+
+.transfers-footer-bottom {
+border-top: 1px solid rgba(255,255,255,.13);
+padding: 18px 0;
+text-align: center;
+color: rgba(255,255,255,.5);
+font-size: 10px;
+}
+
+/* =========================================
+RESPONSIVE
+========================================= */
+
+@media(max-width: 900px) {
+
+.transfers-navigation {
+    gap: 13px;
+}
+
+.transfers-navigation a {
+    font-size: 11px;
+}
+
+.transfers-services-grid {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.transfers-footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+}
+
+@media(max-width: 650px) {
+
+.transfers-nav-container {
+    padding: 12px 6%;
+}
+
+.transfers-logo img {
+    width: 85px;
+    max-height: 50px;
+}
+
+.transfers-menu-toggle {
+    display: block;
+}
+
+.transfers-navigation {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: 22px;
+    background: #293c2e;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
+}
+
+.transfers-navigation.open {
+    display: flex;
+}
+
+.transfers-navigation a {
+    font-size: 13px;
+}
+
+.transfers-navigation .nav-book {
+    text-align: center;
+}
+
+.transfers-hero-section,
+.transfers-hero-content {
+    min-height: 400px;
+}
+
+.transfers-hero-section::after {
+    height: 60px;
+}
+
+.transfers-intro {
+    padding: 50px 7%;
+}
+
+.transfers-services {
+    padding: 15px 7% 60px;
+}
+
+.transfers-services-grid,
+.transfers-benefits-grid,
+.transfers-vehicles-grid,
+.transfers-process-grid {
+    grid-template-columns: 1fr;
+}
+
+.transfers-benefits,
+.transfers-vehicles,
+.transfers-process {
+    padding: 60px 7%;
+}
+
+.transfers-service-content p {
+    min-height: auto;
+}
+
+.transfers-footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 18px;
+}
+
+}
+
+@media(max-width: 400px) {
+
+.transfers-footer-grid {
+    grid-template-columns: 1fr;
+}
+
+}
+
+</style>
+<style id="site-directory-styles">
+.site-directory{background:#f5f1e8;padding:42px 24px;margin:0;color:#293c2e;border-top:1px solid rgba(41,60,46,.12)}
+.site-directory-inner{max-width:1200px;margin:0 auto}
+.site-directory-heading{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:24px;flex-wrap:wrap}
+.site-directory-kicker{display:block;color:#9b8050;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px}
+.site-directory h2{font-family:Georgia,serif;font-weight:500;font-size:clamp(26px,3vw,38px);color:#293c2e;margin:0}
+.site-directory-intro{font-size:13px;color:#667267;margin:8px 0 0;line-height:1.7}
+.site-directory-groups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.site-directory-group{background:#fffdf9;border:1px solid rgba(41,60,46,.1);border-radius:12px;padding:18px 18px 16px;min-width:0}
+.site-directory-group h3{font-family:Georgia,serif;font-size:20px;font-weight:500;color:#465b45;margin:0 0 13px;padding-bottom:10px;border-bottom:1px solid #e8e4da}
+.site-directory-group a{display:block;color:#536354;text-decoration:none;font-size:13px;line-height:1.45;padding:5px 0;transition:color .2s,transform .2s}
+.site-directory-group a:hover{color:#a1834c;transform:translateX(3px)}
+.site-directory-shortcut{position:fixed;right:20px;bottom:20px;z-index:9999;background:#293c2e;color:#fffdf9!important;text-decoration:none!important;padding:12px 17px;border-radius:30px;font:600 12px/1.2 Arial,sans-serif;letter-spacing:.2px;box-shadow:0 5px 22px rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.2)}
+.site-directory-shortcut:hover{background:#465b45}
+@media(max-width:950px){.site-directory-groups{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.site-directory{padding:32px 16px}.site-directory-groups{grid-template-columns:1fr}.site-directory-group{padding:16px}.site-directory-shortcut{right:12px;bottom:12px;padding:11px 14px;font-size:11px}}
+</style>
+</head><body class="transfers-page"><!-- =====================================
+     HEADER + COVER
+===================================== --><section class="transfers-hero-section"><header class="transfers-header"><div class="transfers-nav-container">
+
+    <a href="index.html" class="transfers-logo">
+        <img src="images/logo.jpg" alt="Iceland Transfer">
+    </a>
+
+    <button class="transfers-menu-toggle"
+            id="transfersMenuToggle"
+            aria-label="Toggle navigation"
+            aria-expanded="false">
+        ☰
+    </button>
+
+    <nav class="transfers-navigation" id="transfersNavigation">
+
+        <a href="index.html">Home</a>
+        <a href="index.html#destinations">Destinations</a>
+        <a href="index.html#vehicles">Our Vehicles</a>
+        <a href="index.html#experiences">Experiences</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+        <a href="transfers.html" class="active">Transfers</a>
+        <a href="booking.html" class="nav-book">Book Now</a>
+
+    </nav>
+
+</div>
+
+</header><div class="transfers-hero-content"><span class="transfers-label">TRAVEL WITH COMFORT</span>
+
+<h1>
+    Discover Our<br>
+    <span>Transfer Services.</span>
+</h1>
+
+<p>
+    From airport arrivals to private journeys across Iceland,
+    enjoy comfortable transportation designed around your trip.
+</p>
+
+</div></section><!-- =====================================
+     INTRO
+===================================== --><section class="transfers-intro"><div class="transfers-intro-content"><span class="transfers-label">YOUR JOURNEY, OUR DRIVE</span>
+
+<h2 class="transfers-title">
+    Every Journey Begins<br>
+    <em>With the Right Ride.</em>
+</h2>
+
+<p class="transfers-text">
+    Whether you're arriving in Iceland, travelling between
+    destinations or planning a private journey, we aim to make
+    getting around simple and comfortable.
+</p>
+
+<p class="transfers-text">
+    Choose the transportation service that suits your plans
+    and enjoy more of what Iceland has to offer.
+</p>
+
+</div></section><!-- =====================================
+     TRANSFER SERVICES
+===================================== --><section class="transfers-services"><div class="transfers-container"><div class="transfers-section-heading">
+
+    <span class="transfers-label">OUR SERVICES</span>
+
+    <h2 class="transfers-title">
+        Transportation for<br>
+        <em>Every Occasion.</em>
+    </h2>
+
+    <p class="transfers-text">
+        Explore our transportation options and find
+        the right service for your Iceland journey.
+    </p>
+
+</div>
+
+
+<div class="transfers-services-grid">
+
+
+    <!-- AIRPORT TRANSFERS -->
+
+    <div class="transfers-service-card">
+
+        <div class="transfers-service-image">
+
+            <img src="images/airport-transfer.jpg"
+                 alt="Airport transfer in Iceland"
+                 loading="lazy">
+
+        </div>
+
+        <div class="transfers-service-content">
+
+            <span class="transfers-label">AIRPORT TRANSPORT</span>
+
+            <h3>Airport Transfers</h3>
+
+            <p>
+                Travel between Keflavík International Airport
+                and your destination with a comfortable
+                private transfer.
+            </p>
+
+            <a href="airport-transportation.html"
+               class="transfers-card-link">
+                EXPLORE AIRPORT TRANSFERS →
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- KEFLAVIK SHUTTLE -->
+
+    <div class="transfers-service-card">
+
+        <div class="transfers-service-image">
+
+            <img src="images/private-transfer.jpg"
+                 alt="Private transfer in Iceland"
+                 loading="lazy">
+
+        </div>
+
+        <div class="transfers-service-content">
+
+            <span class="transfers-label">PRIVATE TRANSPORT</span>
+
+            <h3>Keflavík Transfers</h3>
+
+            <p>
+                Arrange a convenient journey from Keflavík
+                to Reykjavík, hotels and other destinations
+                across the region.
+            </p>
+
+            <a href="keflavik-shuttle.html"
+               class="transfers-card-link">
+                DISCOVER KEFLAVÍK TRANSFERS →
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- REYKJAVIK SHUTTLE -->
+
+    <div class="transfers-service-card">
+
+        <div class="transfers-service-image">
+
+            <img src="images/vehicle-interior.jpg"
+                 alt="Road through Iceland"
+                 loading="lazy">
+
+        </div>
+
+        <div class="transfers-service-content">
+
+            <span class="transfers-label">CITY CONNECTIONS</span>
+
+            <h3>Reykjavík Transfers</h3>
+
+            <p>
+                Enjoy private transportation to and from
+                Reykjavík, with a convenient way to travel
+                around the capital area.
+            </p>
+
+            <a href="reykjavik-shuttle.html"
+               class="transfers-card-link">
+                DISCOVER REYKJAVÍK TRANSFERS →
+            </a>
+
+        </div>
+
+    </div>
+
+
+</div>
+
+</div></section><!-- =====================================
+     WHY CHOOSE US
+===================================== --><section class="transfers-benefits"><div class="transfers-container"><div class="transfers-benefits-heading">
+
+    <span class="transfers-label">THE ICELAND TRANSFER EXPERIENCE</span>
+
+    <h2 class="transfers-title">
+        Travel With<br>
+        <em>Peace of Mind.</em>
+    </h2>
+
+    <p class="transfers-text">
+        We believe transportation should make your trip easier.
+        That's why we focus on the details that matter.
+    </p>
+
+</div>
+
+
+<div class="transfers-benefits-grid">
+
+    <div class="transfers-benefit-card">
+
+        <div class="transfers-benefit-number">01</div>
+
+        <h3>Private Journeys</h3>
+
+        <p>
+            Enjoy transportation arranged around your own
+            travel plans and destination.
+        </p>
+
+    </div>
+
+
+    <div class="transfers-benefit-card">
+
+        <div class="transfers-benefit-number">02</div>
+
+        <h3>Comfortable Vehicles</h3>
+
+        <p>
+            Choose from different vehicle options
+            according to your group and luggage needs.
+        </p>
+
+    </div>
+
+
+    <div class="transfers-benefit-card">
+
+        <div class="transfers-benefit-number">03</div>
+
+        <h3>Easy Booking</h3>
+
+        <p>
+            Plan your transfer through a straightforward
+            booking experience.
+        </p>
+
+    </div>
+
+</div>
+
+</div></section><!-- =====================================
+     VEHICLES
+===================================== --><section class="transfers-vehicles"><div class="transfers-container"><div class="transfers-vehicles-heading">
+
+    <span class="transfers-label">CHOOSE YOUR RIDE</span>
+
+    <h2 class="transfers-title">
+        The Right Vehicle<br>
+        <em>For Your Journey.</em>
+    </h2>
+
+    <p class="transfers-text">
+        Different journeys call for different vehicles.
+        Choose the option that suits your group and luggage.
+    </p>
+
+</div>
+
+
+<div class="transfers-vehicles-grid">
+
+    <div class="transfers-vehicle-card">
+
+        <div class="transfers-vehicle-number">01</div>
+
+        <h3>Private Standard</h3>
+
+        <p>
+            A practical choice for smaller groups
+            travelling with their luggage.
+        </p>
+
+        <a href="booking.html">BOOK THIS VEHICLE →</a>
+
+    </div>
+
+
+    <div class="transfers-vehicle-card">
+
+        <div class="transfers-vehicle-number">02</div>
+
+        <h3>Private Comfort</h3>
+
+        <p>
+            Extra room and comfort for your private
+            transfer across Iceland.
+        </p>
+
+        <a href="booking.html">BOOK THIS VEHICLE →</a>
+
+    </div>
+
+
+    <div class="transfers-vehicle-card">
+
+        <div class="transfers-vehicle-number">03</div>
+
+        <h3>SUV & Van</h3>
+
+        <p>
+            More space for larger groups and additional
+            luggage on your journey.
+        </p>
+
+        <a href="booking.html">BOOK THIS VEHICLE →</a>
+
+    </div>
+
+</div>
+
+</div></section><!-- =====================================
+     HOW IT WORKS
+===================================== --><section class="transfers-process"><div class="transfers-container"><div class="transfers-process-heading">
+
+    <span class="transfers-label">SIMPLE & CONVENIENT</span>
+
+    <h2 class="transfers-title">
+        Your Journey in<br>
+        <em>Three Simple Steps.</em>
+    </h2>
+
+</div>
+
+
+<div class="transfers-process-grid">
+
+    <div class="transfers-process-card">
+
+        <div class="transfers-process-number">1</div>
+
+        <h3>Choose Your Route</h3>
+
+        <p>
+            Enter your pickup location, destination
+            and preferred travel date.
+        </p>
+
+    </div>
+
+
+    <div class="transfers-process-card">
+
+        <div class="transfers-process-number">2</div>
+
+        <h3>Select Your Vehicle</h3>
+
+        <p>
+            Choose the vehicle that matches your
+            passenger and luggage requirements.
+        </p>
+
+    </div>
+
+
+    <div class="transfers-process-card">
+
+        <div class="transfers-process-number">3</div>
+
+        <h3>Complete Your Booking</h3>
+
+        <p>
+            Review your journey details and continue
+            through the booking process.
+        </p>
+
+    </div>
+
+</div>
+
+</div></section><!-- =====================================
+     FINAL BANNER
+===================================== --><section class="transfers-banner"><div class="transfers-banner-content"><span class="transfers-label">
+    YOUR ICELAND JOURNEY STARTS HERE
+</span>
+
+<h2>
+    Ready to Explore Iceland?
+</h2>
+
+<p>
+    Choose your destination, select your vehicle
+    and let us help you enjoy the journey.
+</p>
+
+<a href="booking.html" class="transfers-button">
+    BOOK YOUR TRANSFER
+</a>
+
+</div></section><!-- =====================================
+     FOOTER
+===================================== --><section class="site-directory" id="site-directory" aria-label="Explore all website pages"><div class="site-directory-inner">
+<div class="site-directory-heading"><div><span class="site-directory-kicker">ICELAND TRANSFER · EXPLORE</span><h2>Explore All Pages</h2><p class="site-directory-intro">Browse all destinations and information pages across Iceland.</p></div></div>
+<div class="site-directory-groups">
+<div class="site-directory-group"><h3>Main Pages</h3>
+<a href="index.html">Home</a>
+<a href="about.html">About Us</a>
+<a href="transfers.html">Transfers</a>
+<a href="airport-transportation.html">Airport Transportation</a>
+<a href="keflavik-shuttle.html">Keflavík Shuttle</a>
+<a href="reykjavik-shuttle.html">Reykjavík Shuttle</a>
+<a href="contact.html">Contact</a>
+</div>
+<div class="site-directory-group"><h3>Reykjavík & Nearby</h3>
+<a href="reykjavik-shuttle.html">Reykjavík Shuttle</a>
+<a href="keflavik-shuttle.html">Keflavík Shuttle</a>
+<a href="blue-lagoon.html">Blue Lagoon</a>
+<a href="sky-lagoon.html">Sky Lagoon</a>
+<a href="skarfabakki-harbour.html">Skarfabakki Harbour</a>
+<a href="hanfnarfjordur.html">Hafnarfjörður</a>
+<a href="gardabaer.html">Garðabær</a>
+<a href="mosfellsbaer.html">Mosfellsbær</a>
+<a href="hvammsvik.html">Hvammsvík</a>
+</div>
+<div class="site-directory-group"><h3>South Iceland</h3>
+<a href="selfoss.html">Selfoss</a>
+<a href="hveragerdi.html">Hveragerði</a>
+<a href="fludir.html">Flúðir</a>
+<a href="hella.html">Hella</a>
+<a href="secert-lagoon.html">Secret Lagoon</a>
+<a href="vik-i-myrdal.html">Vík í Mýrdal</a>
+<a href="reynisfjara-beach.html">Reynisfjara Beach</a>
+<a href="fjadrargljufur-canyon.html">Fjaðrárgljúfur Canyon</a>
+<a href="jokulsarlon.html">Jökulsárlón</a>
+<a href="hofn.html">Höfn</a>
+<a href="vestrahorn.html">Vestrahorn</a>
+<a href="landeyjahofn.html">Landeyjahöfn</a>
+<a href="landmannalaugar.html">Landmannalaugar</a>
+</div>
+<div class="site-directory-group"><h3>West Iceland & Westfjords</h3>
+<a href="akranes.html">Akranes</a>
+<a href="borgarnes.html">Borgarnes</a>
+<a href="reykholt.html">Reykholt</a>
+<a href="husafell.html">Húsafell</a>
+<a href="glymur-waterfall.html">Glymur Waterfall</a>
+<a href="grundarfjordur.html">Grundarfjörður</a>
+<a href="olafsvik.html">Ólafsvík</a>
+<a href="isafjordur.html">Ísafjörður</a>
+</div>
+<div class="site-directory-group"><h3>North Iceland</h3>
+<a href="blonduos.html">Blönduós</a>
+<a href="akureyri.html">Akureyri</a>
+<a href="godafoss.html">Goðafoss</a>
+<a href="lake-myvatn.html">Lake Mývatn</a>
+<a href="husavik.html">Húsavík</a>
+<a href="asbyrgi.html">Ásbyrgi</a>
+<a href="dettifoss.html">Dettifoss</a>
+</div>
+<div class="site-directory-group"><h3>East Iceland</h3>
+<a href="egilsstadir.html">Egilsstaðir</a>
+<a href="fjarabyggd.html">Fjarðabyggð</a>
+<a href="breiddalsvik.html">Breiðdalsvík</a>
+<a href="studlagil-canyon.html">Stuðlagil Canyon</a>
+</div>
+<div class="site-directory-group"><h3>Other Destinations</h3>
+<a href="gullfoss.html">Gullfoss</a>
+<a href="thingvellir.html">Þingvellir</a>
+</div>
+</div></div></section>
+<footer class="transfers-footer"><div class="transfers-footer-grid"><div class="transfers-footer-brand">
+
+    <img src="images/logo.jpg" alt="Iceland Transfer Logo">
+
+    <p>
+        Your Journey, Our Drive.
+        Discover Iceland with comfort and confidence.
+    </p>
+
+</div>
+
+
+<div class="transfers-footer-column">
+
+    <h3>Explore</h3>
+
+    <a href="index.html">Home</a>
+    <a href="index.html#destinations">Destinations</a>
+    <a href="index.html#vehicles">Our Vehicles</a>
+    <a href="index.html#experiences">Experiences</a>
+
+</div>
+
+
+<div class="transfers-footer-column">
+
+    <h3>Information</h3>
+
+    <a href="about.html">About Us</a>
+    <a href="contact.html">Contact</a>
+    <a href="transfers.html">Transfers</a>
+    <a href="booking.html">Book Now</a>
+
+</div>
+
+
+<div class="transfers-footer-column">
+
+    <h3>Contact Us</h3>
+
+    <a href="tel:+3548333707">+354 833 3707</a>
+
+    <a href="https://wa.me/3548333707"
+       target="_blank"
+       rel="noopener">
+        WhatsApp
+    </a>
+
+    <a href="https://instagram.com/mazenshtay"
+       target="_blank"
+       rel="noopener">
+        Instagram
+    </a>
+
+</div>
+
+</div><div class="transfers-footer-bottom">
+    © 2026 Iceland Transfer. All Rights Reserved.
+</div></footer><!-- =====================================
+     MOBILE MENU
+===================================== --><script>const transfersMenuToggle =
+document.getElementById("transfersMenuToggle");
+
+const transfersNavigation =
+document.getElementById("transfersNavigation");
+
+transfersMenuToggle.addEventListener("click", function() {
+
+transfersNavigation.classList.toggle("open");
+
+const isOpen =
+    transfersNavigation.classList.contains("open");
+
+transfersMenuToggle.setAttribute(
+    "aria-expanded",
+    isOpen
+);
+
+transfersMenuToggle.textContent =
+    isOpen ? "✕" : "☰";
+
+});
+
+transfersNavigation.querySelectorAll("a").forEach(function(link) {
+
+link.addEventListener("click", function() {
+
+    transfersNavigation.classList.remove("open");
+
+    transfersMenuToggle.textContent = "☰";
+
+    transfersMenuToggle.setAttribute(
+        "aria-expanded",
+        "false"
+    );
+
+});
+
+});
+
+</script><a class="site-directory-shortcut" href="#site-directory" aria-label="Explore all pages">Explore All Pages</a>
+
+</body>
+</html>

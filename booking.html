@@ -1,0 +1,2380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book Your Transfer | Iceland Transfer</title>
+<meta name="description" content="Book your private transfer across Iceland.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+ --green:#465b45;
+ --dark:#293c2e;
+ --cream:#f5f1e8;
+ --gold:#b99b61;
+ --white:#fffdf9;
+ --gray:#777d74;
+ --border:#e8e2d6;
+}
+
+#routePickerPanel[hidden]{display:none!important}
+.route-picker .form-grid{margin-bottom:18px}
+.route-picker .submit-btn{max-width:280px}
+.route-picker select:disabled{opacity:.6;cursor:not-allowed}
+
+body{
+ font-family:'DM Sans',sans-serif;
+ color:var(--dark);
+ background:#faf9f5;
+ line-height:1.6;
+}
+
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+
+.container{
+ width:min(1050px,92%);
+ margin:auto;
+}
+
+header{
+ background:var(--dark);
+ padding:15px 0;
+}
+
+.navbar{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+}
+
+.logo{
+ color:white;
+ font-family:'Cormorant Garamond',serif;
+ font-size:27px;
+ letter-spacing:1px;
+}
+
+.logo span{color:#d7bd87}
+
+.header-link{
+ color:white;
+ font-size:12px;
+}
+
+.hero{
+ background:linear-gradient(120deg,#293c2e,#465b45);
+ color:white;
+ padding:48px 0 65px;
+}
+
+.eyebrow{
+ color:var(--gold);
+ font-size:10px;
+ font-weight:700;
+ letter-spacing:2px;
+ text-transform:uppercase;
+}
+
+.hero h1{
+ font-family:'Cormorant Garamond',serif;
+ font-size:clamp(38px,6vw,55px);
+ font-weight:500;
+ line-height:1.1;
+ margin:8px 0;
+}
+
+.hero p{
+ color:#e2e7df;
+ font-size:12px;
+}
+
+main{padding:35px 0 70px}
+
+.panel{
+ background:white;
+ border:1px solid var(--border);
+ border-radius:12px;
+ padding:25px;
+ margin-bottom:22px;
+ box-shadow:0 5px 20px rgba(41,60,46,.035);
+}
+
+.panel-heading{margin-bottom:20px}
+
+.panel-heading h2{
+ font-family:'Cormorant Garamond',serif;
+ font-size:32px;
+ font-weight:500;
+}
+
+.panel-heading p{
+ color:var(--gray);
+ font-size:12px;
+}
+
+.route-box{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+}
+
+.route-item{
+ background:#f4f1eb;
+ border-radius:8px;
+ padding:14px 16px;
+ min-width:0;
+}
+
+.route-item span{
+ display:block;
+ color:#95815c;
+ font-size:9px;
+ font-weight:700;
+ letter-spacing:1.3px;
+ margin-bottom:5px;
+}
+
+.route-item strong{
+ display:block;
+ overflow-wrap:anywhere;
+ font-size:13px;
+}
+
+.status{
+ display:none;
+ padding:13px 15px;
+ border-radius:7px;
+ font-size:12px;
+ margin:15px 0;
+}
+
+.status.error{
+ display:block;
+ background:#fff0ef;
+ color:#a23b34;
+ border:1px solid #f2d0cd;
+}
+
+.status.success{
+ display:block;
+ background:#edf6ed;
+ color:#35623a;
+ border:1px solid #d0e6d1;
+}
+
+.status.info{
+ display:block;
+ background:#f2f0e9;
+ color:#59634f;
+ border:1px solid var(--border);
+}
+
+.vehicle-grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:15px;
+}
+
+.vehicle-card{
+ border:1px solid var(--border);
+ border-radius:10px;
+ padding:19px;
+ background:#fff;
+ transition:.2s;
+}
+
+.vehicle-card:hover{
+ border-color:var(--gold);
+ transform:translateY(-2px);
+}
+
+.vehicle-card.selected{
+ border:2px solid var(--green);
+ background:#f8faf6;
+}
+
+.vehicle-top{
+ display:flex;
+ align-items:flex-start;
+ justify-content:space-between;
+ gap:10px;
+}
+
+.vehicle-name{
+ font-family:'Cormorant Garamond',serif;
+ font-size:25px;
+ font-weight:600;
+}
+
+.vehicle-price{
+ color:var(--green);
+ font-size:23px;
+ font-weight:700;
+ white-space:nowrap;
+}
+
+.vehicle-details{
+ display:flex;
+ flex-wrap:wrap;
+ gap:8px;
+ margin:12px 0 17px;
+}
+
+.vehicle-details span{
+ background:#f5f3ed;
+ border-radius:20px;
+ padding:6px 10px;
+ font-size:10px;
+ color:#667064;
+}
+
+.select-vehicle{
+ width:100%;
+ border:0;
+ border-radius:25px;
+ padding:11px;
+ background:var(--gold);
+ color:white;
+ font-size:11px;
+ font-weight:700;
+ letter-spacing:.5px;
+}
+
+.select-vehicle:hover{background:var(--green)}
+
+.vehicle-note{
+ margin-top:15px;
+ padding:12px;
+ background:var(--cream);
+ border-radius:6px;
+ color:var(--gray);
+ font-size:10px;
+}
+
+.form-section{display:none}
+.form-section.visible{display:block}
+
+.form-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:16px;
+}
+
+.field{
+ display:flex;
+ flex-direction:column;
+ gap:6px;
+ min-width:0;
+}
+
+.field.full{grid-column:1/-1}
+
+label{
+ font-size:11px;
+ font-weight:700;
+ color:#536052;
+}
+
+input,select,textarea{
+ width:100%;
+ border:1px solid #deded5;
+ border-radius:7px;
+ padding:12px;
+ background:#fff;
+ color:var(--dark);
+ outline:none;
+ font-size:12px;
+}
+
+input:focus,select:focus,textarea:focus{
+ border-color:var(--gold);
+ box-shadow:0 0 0 3px rgba(185,155,97,.12);
+}
+
+textarea{
+ min-height:90px;
+ resize:vertical;
+}
+
+.field-hint{
+ font-size:10px;
+ color:#999;
+}
+
+.section-divider{
+ border:0;
+ border-top:1px solid var(--border);
+ margin:24px 0;
+}
+
+.subheading{
+ font-family:'Cormorant Garamond',serif;
+ font-size:24px;
+ font-weight:600;
+ margin-bottom:15px;
+}
+
+.radio-row{
+ display:flex;
+ flex-wrap:wrap;
+ gap:18px;
+}
+
+.radio-option{
+ display:flex;
+ align-items:center;
+ gap:7px;
+ font-size:12px;
+}
+
+.radio-option input{
+ width:auto;
+ accent-color:var(--green);
+}
+
+.return-fields{
+ display:none;
+ margin-top:16px;
+}
+
+.return-fields.visible{display:grid}
+
+.autocomplete-wrap{position:relative}
+
+.suggestions{
+ display:none;
+ position:absolute;
+ top:100%;
+ left:0;
+ right:0;
+ z-index:50;
+ background:white;
+ border:1px solid var(--border);
+ border-radius:7px;
+ box-shadow:0 8px 20px rgba(0,0,0,.1);
+ max-height:230px;
+ overflow:auto;
+}
+
+.suggestions.visible{display:block}
+
+.suggestion{
+ padding:11px 13px;
+ border-bottom:1px solid #eee;
+ cursor:pointer;
+ font-size:11px;
+}
+
+.suggestion:hover{background:#f5f2eb}
+
+.suggestion strong{
+ display:block;
+ color:var(--dark);
+}
+
+.suggestion small{
+ display:block;
+ color:var(--gray);
+ margin-top:3px;
+}
+
+.child-grid{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:12px;
+}
+
+.child-card{
+ background:#f7f5f0;
+ border:1px solid var(--border);
+ border-radius:9px;
+ padding:15px;
+ min-width:0;
+}
+
+.child-title{
+ font-family:'Cormorant Garamond',serif;
+ font-size:21px;
+ font-weight:600;
+ margin-bottom:12px;
+ color:var(--green);
+}
+
+.child-card .field + .field{margin-top:12px}
+
+.booking-summary{
+ background:#f5f2eb;
+ border-radius:9px;
+ padding:18px;
+}
+
+.summary-line{
+ display:flex;
+ justify-content:space-between;
+ gap:15px;
+ padding:7px 0;
+ border-bottom:1px solid #e5dfd3;
+ font-size:11px;
+}
+
+.summary-line:last-child{border:0}
+.summary-line strong{text-align:right}
+
+.summary-total{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding-top:14px;
+ margin-top:8px;
+ border-top:1px solid #d8cfbd;
+ font-weight:700;
+}
+
+.summary-total strong{
+ color:var(--green);
+ font-size:24px;
+}
+
+.submit-btn{
+ width:100%;
+ border:0;
+ border-radius:30px;
+ padding:15px;
+ margin-top:18px;
+ background:var(--green);
+ color:white;
+ font-size:12px;
+ font-weight:700;
+ letter-spacing:.7px;
+}
+
+.submit-btn:hover{background:var(--dark)}
+.submit-btn:disabled{opacity:.55;cursor:not-allowed}
+
+.small-note{
+ text-align:center;
+ color:var(--gray);
+ font-size:10px;
+ margin-top:12px;
+}
+
+footer{
+ background:var(--dark);
+ color:#d8dfd6;
+ text-align:center;
+ padding:25px 15px;
+ font-size:10px;
+}
+
+@media(max-width:650px){
+ .panel{padding:18px}
+ .route-box,.vehicle-grid,.form-grid{grid-template-columns:1fr}
+ .field.full{grid-column:auto}
+ .child-grid{grid-template-columns:1fr}
+ .hero{padding:38px 0 48px}
+ .vehicle-top{flex-wrap:wrap}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="container navbar">
+  <a href="index.html" class="logo">ICELAND <span>TRANSFER</span></a>
+  <a href="contact.html" class="header-link">Need help?</a>
+ </div>
+</header>
+
+<section class="hero">
+ <div class="container">
+  <div class="eyebrow">YOUR JOURNEY, OUR DRIVE</div>
+  <h1>Book Your Transfer</h1>
+  <p>Choose your vehicle and complete your booking details.</p>
+ </div>
+</section>
+
+<main class="container">
+
+<section class="panel route-picker" id="routePickerPanel" hidden>
+ <div class="panel-heading">
+  <div class="eyebrow">PLAN YOUR JOURNEY</div>
+  <h2>Select Your Route</h2>
+  <p>Choose your starting point and destination to see the fixed vehicle prices.</p>
+ </div>
+
+ <div class="form-grid">
+  <div class="field">
+   <label for="routeOriginSelect">Origin *</label>
+   <select id="routeOriginSelect">
+    <option value="">Loading available origins...</option>
+   </select>
+  </div>
+
+  <div class="field">
+   <label for="routeDestinationSelect">Destination *</label>
+   <select id="routeDestinationSelect" disabled>
+    <option value="">Select an origin first</option>
+   </select>
+  </div>
+ </div>
+
+ <button type="button" class="submit-btn" id="loadSelectedRouteBtn" disabled>
+  SHOW AVAILABLE VEHICLES
+ </button>
+</section>
+
+<section class="panel">
+ <div class="panel-heading">
+  <div class="eyebrow">YOUR SELECTED ROUTE</div>
+  <h2>Journey Details</h2>
+  <p>Your selected route from the previous page.</p>
+ </div>
+
+ <div class="route-box">
+  <div class="route-item">
+   <span>ORIGIN</span>
+   <strong id="routeOrigin">Loading...</strong>
+  </div>
+
+  <div class="route-item">
+   <span>DESTINATION</span>
+   <strong id="routeDestination">Loading...</strong>
+  </div>
+ </div>
+</section>
+
+<section class="panel" id="vehiclesPanel">
+ <div class="panel-heading">
+  <div class="eyebrow">CHOOSE YOUR RIDE</div>
+  <h2>Available Vehicles</h2>
+  <p>Select the vehicle that best suits your journey.</p>
+ </div>
+
+ <div id="vehicleStatus" class="status info">Loading vehicle prices...</div>
+ <div class="vehicle-grid" id="vehicleGrid"></div>
+
+ <div class="vehicle-note">
+  All prices are per vehicle, not per passenger.
+  Return journeys use the same route price.
+ </div>
+</section>
+
+<section class="panel form-section" id="bookingFormPanel">
+ <div class="panel-heading">
+  <div class="eyebrow">YOUR RESERVATION</div>
+  <h2>Booking Information</h2>
+  <p>Complete your details to send your booking request.</p>
+ </div>
+
+ <div class="booking-summary" id="selectedVehicleSummary"></div>
+
+ <form id="bookingForm">
+
+  <hr class="section-divider">
+  <h3 class="subheading">Journey Details</h3>
+
+  <div class="form-grid">
+   <div class="field">
+    <label for="pickupDate">Pickup Date *</label>
+    <input type="date" id="pickupDate" required>
+   </div>
+
+   <div class="field">
+    <label for="pickupTime">Pickup Time *</label>
+    <input type="time" id="pickupTime" required>
+   </div>
+
+   <div class="field">
+    <label for="pickupAddress">Pickup Location *</label>
+    <div class="autocomplete-wrap">
+     <input id="pickupAddress" type="text"
+      placeholder="Search airport, hotel or address..."
+      autocomplete="off" required>
+     <div class="suggestions" id="pickupSuggestions"></div>
+    </div>
+    <span class="field-hint">
+     Search within your selected origin area. Type at least 2 letters.
+    </span>
+   </div>
+
+   <div class="field">
+    <label for="dropoffAddress">Drop-off Location *</label>
+    <div class="autocomplete-wrap">
+     <input id="dropoffAddress" type="text"
+      placeholder="Search destination, hotel or address..."
+      autocomplete="off" required>
+     <div class="suggestions" id="dropoffSuggestions"></div>
+    </div>
+    <span class="field-hint">
+     Search within your selected destination area. Type at least 2 letters.
+    </span>
+   </div>
+
+   <div class="field full">
+    <label>Transfer Type *</label>
+    <div class="radio-row">
+     <label class="radio-option">
+      <input type="radio" name="transferType" value="one_way" checked>
+      One Way
+     </label>
+
+     <label class="radio-option">
+      <input type="radio" name="transferType" value="return">
+      Return
+     </label>
+    </div>
+   </div>
+  </div>
+
+  <div class="form-grid return-fields" id="returnFields">
+   <div class="field">
+    <label for="returnDate">Return Date *</label>
+    <input type="date" id="returnDate">
+   </div>
+
+   <div class="field">
+    <label for="returnTime">Return Time *</label>
+    <input type="time" id="returnTime">
+   </div>
+  </div>
+
+  <hr class="section-divider">
+  <h3 class="subheading">Passengers &amp; Luggage</h3>
+
+  <div class="form-grid">
+   <div class="field">
+    <label for="passengers">Number of Passengers *</label>
+    <select id="passengers" required disabled>
+     <option value="1">1 Passenger</option>
+    </select>
+    <span class="field-hint" id="passengerHint">
+     Select a vehicle first.
+    </span>
+   </div>
+
+   <div class="field">
+    <label for="flightNumber">Flight Number</label>
+    <input type="text" id="flightNumber" placeholder="e.g. FI123">
+   </div>
+
+   <div class="field">
+    <label for="largeSuitcases">Large Suitcases</label>
+    <select id="largeSuitcases" disabled>
+     <option value="0">0</option>
+    </select>
+   </div>
+
+   <div class="field">
+    <label for="cabinBags">Cabin Bags</label>
+    <select id="cabinBags" disabled>
+     <option value="0">0</option>
+    </select>
+   </div>
+  </div>
+
+  <hr class="section-divider">
+  <h3 class="subheading">Child Seats</h3>
+
+  <p class="field-hint" style="margin-bottom:14px">
+   You can request up to 3 child seats. Select the seat type and enter the child's age for each child.
+  </p>
+
+  <div class="child-grid">
+
+   <div class="child-card">
+    <div class="child-title">Child 1</div>
+    <div class="field">
+     <label for="child1Type">Seat Type</label>
+     <select id="child1Type" class="child-type">
+      <option value="none">No seat required</option>
+      <option value="infant">Infant Seat</option>
+      <option value="convertible">Convertible Seat</option>
+      <option value="booster">Booster Seat</option>
+     </select>
+    </div>
+    <div class="field">
+     <label for="child1Age">Child's Age</label>
+     <input type="number" id="child1Age" class="child-age"
+      min="0" max="17" step="1" placeholder="Age" disabled>
+    </div>
+   </div>
+
+   <div class="child-card">
+    <div class="child-title">Child 2</div>
+    <div class="field">
+     <label for="child2Type">Seat Type</label>
+     <select id="child2Type" class="child-type">
+      <option value="none">No seat required</option>
+      <option value="infant">Infant Seat</option>
+      <option value="convertible">Convertible Seat</option>
+      <option value="booster">Booster Seat</option>
+     </select>
+    </div>
+    <div class="field">
+     <label for="child2Age">Child's Age</label>
+     <input type="number" id="child2Age" class="child-age"
+      min="0" max="17" step="1" placeholder="Age" disabled>
+    </div>
+   </div>
+
+   <div class="child-card">
+    <div class="child-title">Child 3</div>
+    <div class="field">
+     <label for="child3Type">Seat Type</label>
+     <select id="child3Type" class="child-type">
+      <option value="none">No seat required</option>
+      <option value="infant">Infant Seat</option>
+      <option value="convertible">Convertible Seat</option>
+      <option value="booster">Booster Seat</option>
+     </select>
+    </div>
+    <div class="field">
+     <label for="child3Age">Child's Age</label>
+     <input type="number" id="child3Age" class="child-age"
+      min="0" max="17" step="1" placeholder="Age" disabled>
+    </div>
+   </div>
+
+  </div>
+
+  <hr class="section-divider">
+  <h3 class="subheading">Your Contact Information</h3>
+
+  <div class="form-grid">
+   <div class="field">
+    <label for="customerName">Full Name *</label>
+    <input type="text" id="customerName" autocomplete="name" required>
+   </div>
+
+   <div class="field">
+    <label for="customerEmail">Email Address *</label>
+    <input type="email" id="customerEmail" autocomplete="email" required>
+   </div>
+
+   <div class="field">
+    <label for="customerPhone">Phone Number *</label>
+    <input type="tel" id="customerPhone" autocomplete="tel" required>
+   </div>
+
+   <div class="field">
+    <label for="customerCountry">Country</label>
+    <input type="text" id="customerCountry" autocomplete="country-name">
+   </div>
+
+   <div class="field full">
+    <label for="notes">Additional Notes</label>
+    <textarea id="notes" placeholder="Any special requests or additional information..."></textarea>
+   </div>
+  </div>
+
+  <hr class="section-divider">
+  <h3 class="subheading">Booking Summary</h3>
+
+  <div class="booking-summary" id="bookingSummary"></div>
+  <div id="submitStatus" class="status"></div>
+
+  <button type="submit" class="submit-btn" id="submitBtn">
+   SEND BOOKING REQUEST
+  </button>
+
+  <p class="small-note">
+   No payment is required on this page. Your booking request will be submitted to Iceland Transfer.
+  </p>
+
+ </form>
+</section>
+
+</main>
+
+<footer>
+ © 2026 Iceland Transfer. All Rights Reserved.
+ <br>
+ WhatsApp: +354 833 3707
+</footer>
+
+<script>
+
+/* =========================================
+   SERVER CONNECTION
+========================================= */
+
+const API_BASE =
+ location.hostname === "localhost" ||
+ location.hostname === "127.0.0.1"
+  ? "http://localhost:3000/api"
+  : "https://iceland-transfer-api.onrender.com/api";
+
+
+/* =========================================
+   ROUTE FROM PREVIOUS PAGE
+========================================= */
+
+const params = new URLSearchParams(window.location.search);
+
+/*
+ IMPORTANT:
+ These must be let because the generic route
+ picker changes them when a new route is selected.
+*/
+
+let routeOrigin =
+ params.get("routeOrigin") ||
+ params.get("origin") ||
+ "";
+
+let routeDestination =
+ params.get("routeDestination") ||
+ params.get("destination") ||
+ "";
+
+
+/* =========================================
+   NORMALIZE ROUTE NAMES
+========================================= */
+
+function normalizeRouteName(value){
+
+ const clean = String(value || "").trim();
+
+ const simple = clean
+  .normalize("NFD")
+  .replace(/[\u0300-\u036f]/g,"")
+  .toLowerCase()
+  .replace(/[’'`]/g,"")
+  .replace(/[^a-z0-9]+/g," ")
+  .trim()
+  .replace(/\s+/g," ");
+
+ /*
+  All common Keflavik Airport spellings
+  become one canonical name.
+ */
+
+ if(
+  simple.includes("keflavik") &&
+  (simple.includes("airport") || simple.includes("kef"))
+ ){
+  return "Keflavik Airport";
+ }
+
+ return clean;
+}
+
+let apiRouteOrigin = normalizeRouteName(routeOrigin);
+let apiRouteDestination = normalizeRouteName(routeDestination);
+
+
+document.getElementById("routeOrigin").textContent =
+ routeOrigin || "Not selected";
+
+document.getElementById("routeDestination").textContent =
+ routeDestination || "Not selected";
+
+
+/* =========================================
+   VEHICLE CAPACITIES
+========================================= */
+
+const vehicleInfo = {
+
+ standard:{
+  name:"Private Standard",
+  passengers:3,
+  large:2,
+  cabin:0
+ },
+
+ comfort:{
+  name:"Private Comfort",
+  passengers:4,
+  large:2,
+  cabin:2
+ },
+
+ suv:{
+  name:"Private SUV",
+  passengers:4,
+  large:4,
+  cabin:2
+ },
+
+ van:{
+  name:"Private Van",
+  passengers:8,
+  large:10,
+  cabin:8
+ }
+
+};
+
+let selectedVehicle = null;
+let selectedVehicleDbType = null;
+let selectedPrice = null;
+
+let routeDistance = null;
+let routeDuration = null;
+
+const vehicleGrid = document.getElementById("vehicleGrid");
+const vehicleStatus = document.getElementById("vehicleStatus");
+const formPanel = document.getElementById("bookingFormPanel");
+
+
+/* =========================================
+   STATUS MESSAGES
+========================================= */
+
+function showStatus(element,message,type){
+
+ element.className = "status " + type;
+ element.textContent = message;
+
+}
+
+function hideStatus(element){
+
+ element.className = "status";
+ element.textContent = "";
+
+}
+
+
+/* =========================================
+   SAFE HTML
+========================================= */
+
+function escapeHtml(value){
+
+ return String(value ?? "").replace(/[&<>"']/g,char=>({
+
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#039;"
+
+ }[char]));
+
+}
+
+
+/* =========================================
+   VEHICLE TYPE MATCHING
+========================================= */
+
+function normalizeVehicle(value){
+
+ const name = String(value || "")
+  .toLowerCase()
+  .trim();
+
+ if(name.includes("standard")) return "standard";
+ if(name.includes("comfort")) return "comfort";
+ if(name.includes("suv")) return "suv";
+ if(name.includes("van")) return "van";
+
+ return "";
+
+}
+
+
+/* =========================================
+   EXTRACT PRICE ROWS
+========================================= */
+
+function extractPriceRows(data){
+
+ if(Array.isArray(data)) return data;
+
+ if(Array.isArray(data.vehicles)) return data.vehicles;
+ if(Array.isArray(data.prices)) return data.prices;
+ if(Array.isArray(data.data)) return data.data;
+ if(Array.isArray(data.routes)) return data.routes;
+ if(Array.isArray(data.results)) return data.results;
+
+ if(data.price && typeof data.price === "object"){
+  return [data.price];
+ }
+
+ if(data.vehicle_type){
+  return [data];
+ }
+
+ return [];
+
+}
+
+
+/* =========================================
+   CREATE SELECT OPTIONS
+========================================= */
+
+function fillSelect(select,maximum,unit){
+
+ select.innerHTML = "";
+
+ for(let i=0;i<=maximum;i++){
+
+  const option = document.createElement("option");
+
+  option.value = String(i);
+
+  if(unit === "passenger"){
+
+   option.textContent =
+    i === 1 ? "1 Passenger" : `${i} Passengers`;
+
+  }else{
+
+   option.textContent = String(i);
+
+  }
+
+  select.appendChild(option);
+
+ }
+
+}
+
+
+/* =========================================
+   UPDATE PASSENGER AND LUGGAGE OPTIONS
+========================================= */
+
+function updateCapacityOptions(type){
+
+ const info = vehicleInfo[type];
+
+ if(!info) return;
+
+ const passengers = document.getElementById("passengers");
+ const large = document.getElementById("largeSuitcases");
+ const cabin = document.getElementById("cabinBags");
+
+ passengers.innerHTML = "";
+
+ for(let i=1;i<=info.passengers;i++){
+
+  const option = document.createElement("option");
+
+  option.value = String(i);
+
+  option.textContent =
+   i === 1 ? "1 Passenger" : `${i} Passengers`;
+
+  passengers.appendChild(option);
+
+ }
+
+ passengers.value = "1";
+ passengers.disabled = false;
+
+ fillSelect(large,info.large,"bag");
+ fillSelect(cabin,info.cabin,"bag");
+
+ large.value = "0";
+ cabin.value = "0";
+
+ large.disabled = false;
+ cabin.disabled = false;
+
+ document.getElementById("passengerHint").textContent =
+  `Choose from 1 to ${info.passengers} passengers for this vehicle.`;
+
+ updateSummary();
+
+}
+
+
+/* =========================================
+   LOAD REAL ROUTE PRICES
+========================================= */
+
+async function loadVehicles(){
+
+ if(!routeOrigin || !routeDestination){
+
+  showStatus(
+   vehicleStatus,
+   "The route is missing. Please return to the previous page and select your destination.",
+   "error"
+  );
+
+  return;
+
+ }
+
+ showStatus(vehicleStatus,"Loading vehicle prices...","info");
+
+ vehicleGrid.innerHTML = "";
+
+ try{
+
+  const url =
+   `${API_BASE}/routes/price?origin=${encodeURIComponent(apiRouteOrigin)}&destination=${encodeURIComponent(apiRouteDestination)}`;
+
+  console.log("Loading route prices:",url);
+
+  const response = await fetch(url);
+
+  const data = await response.json().catch(()=>({}));
+
+  if(!response.ok){
+
+   throw new Error(
+    data.error ||
+    data.message ||
+    `Server error (${response.status})`
+   );
+
+  }
+
+  const rows = extractPriceRows(data);
+
+  if(!rows.length){
+
+   throw new Error("No vehicle prices were returned for this route.");
+
+  }
+
+  const availableVehicles = rows.filter(row=>{
+
+   const isAvailable =
+    row.is_available === true ||
+    row.is_available === "true";
+
+   const hasPrice =
+    row.price_eur !== null &&
+    row.price_eur !== undefined &&
+    row.price_eur !== "";
+
+   const validPrice =
+    hasPrice &&
+    Number.isFinite(Number(row.price_eur));
+
+   return (
+    isAvailable &&
+    validPrice &&
+    row.vehicle_type
+   );
+
+  });
+
+  if(!availableVehicles.length){
+
+   showStatus(
+    vehicleStatus,
+    "No vehicles are currently available for this route.",
+    "info"
+   );
+
+   return;
+
+  }
+
+  availableVehicles.forEach(row=>{
+
+   const type = normalizeVehicle(row.vehicle_type);
+   const info = vehicleInfo[type];
+
+   if(!info) return;
+
+   const price = Number(row.price_eur);
+
+   const card = document.createElement("article");
+
+   card.className = "vehicle-card";
+
+   card.innerHTML = `
+
+    <div class="vehicle-top">
+
+     <div class="vehicle-name">
+      ${escapeHtml(info.name)}
+     </div>
+
+     <div class="vehicle-price">
+      €${price.toLocaleString("en-US")}
+     </div>
+
+    </div>
+
+    <div class="vehicle-details">
+     <span>Up to ${info.passengers} passengers</span>
+     <span>${info.large} large bags</span>
+     <span>${info.cabin} cabin bags</span>
+    </div>
+
+    <button type="button" class="select-vehicle">
+     SELECT THIS VEHICLE
+    </button>
+
+   `;
+
+   card.querySelector("button").addEventListener("click",()=>{
+
+    selectVehicle(type,price,row,card);
+
+   });
+
+   vehicleGrid.appendChild(card);
+
+  });
+
+  if(!vehicleGrid.children.length){
+
+   throw new Error(
+    "The returned vehicle types do not match the available vehicle catalog."
+   );
+
+  }
+
+  hideStatus(vehicleStatus);
+
+ }catch(error){
+
+  console.error("Vehicle prices error:",error);
+
+  showStatus(
+   vehicleStatus,
+   "Unable to load vehicle prices: " + error.message,
+   "error"
+  );
+
+ }
+
+}
+
+
+/* =========================================
+   SELECT VEHICLE
+========================================= */
+
+function selectVehicle(type,price,row,card){
+
+ selectedVehicle = type;
+
+ selectedVehicleDbType = String(row.vehicle_type || "");
+
+ selectedPrice = price;
+
+ routeDistance = row.distance_km ?? null;
+ routeDuration = row.duration_minutes ?? null;
+
+ document.querySelectorAll(".vehicle-card").forEach(item=>{
+
+  item.classList.remove("selected");
+
+ });
+
+ card.classList.add("selected");
+
+ const info = vehicleInfo[type];
+
+ updateCapacityOptions(type);
+
+ document.getElementById("selectedVehicleSummary").innerHTML = `
+
+  <div class="summary-line">
+   <span>Selected Vehicle</span>
+   <strong>${escapeHtml(info.name)}</strong>
+  </div>
+
+  <div class="summary-line">
+   <span>Maximum Passengers</span>
+   <strong>${info.passengers}</strong>
+  </div>
+
+  <div class="summary-line">
+   <span>Large Suitcases</span>
+   <strong>${info.large}</strong>
+  </div>
+
+  <div class="summary-line">
+   <span>Cabin Bags</span>
+   <strong>${info.cabin}</strong>
+  </div>
+
+  <div class="summary-line">
+   <span>Route</span>
+   <strong>
+    ${escapeHtml(routeOrigin)} → ${escapeHtml(routeDestination)}
+   </strong>
+  </div>
+
+  <div class="summary-total">
+   <span>Vehicle Price</span>
+   <strong>€${price.toLocaleString("en-US")}</strong>
+  </div>
+
+ `;
+
+ formPanel.classList.add("visible");
+
+ updateSummary();
+
+ formPanel.scrollIntoView({
+  behavior:"smooth",
+  block:"start"
+ });
+
+}
+
+
+/* =========================================
+   RETURN TRANSFER
+========================================= */
+
+document.querySelectorAll('input[name="transferType"]').forEach(input=>{
+
+ input.addEventListener("change",()=>{
+
+  const isReturn =
+   document.querySelector('input[name="transferType"]:checked').value === "return";
+
+  document.getElementById("returnFields").classList.toggle(
+   "visible",
+   isReturn
+  );
+
+  document.getElementById("returnDate").required = isReturn;
+  document.getElementById("returnTime").required = isReturn;
+
+  updateSummary();
+
+ });
+
+});
+
+
+/* =========================================
+   DATE LIMITS
+========================================= */
+
+const today = new Date();
+
+const localToday =
+ today.getFullYear() + "-" +
+ String(today.getMonth()+1).padStart(2,"0") + "-" +
+ String(today.getDate()).padStart(2,"0");
+
+document.getElementById("pickupDate").min = localToday;
+document.getElementById("returnDate").min = localToday;
+
+document.getElementById("pickupDate").addEventListener("change",()=>{
+
+ const pickupDate = document.getElementById("pickupDate").value;
+
+ document.getElementById("returnDate").min =
+  pickupDate || localToday;
+
+ updateSummary();
+
+});
+
+document.getElementById("returnDate").addEventListener("change",updateSummary);
+document.getElementById("pickupTime").addEventListener("change",updateSummary);
+document.getElementById("returnTime").addEventListener("change",updateSummary);
+
+
+/* =========================================
+   GEOAPIFY AUTOCOMPLETE
+   Dynamic route region.
+========================================= */
+
+function setupAutocomplete(inputId,suggestionsId,getRegion){
+
+ const input = document.getElementById(inputId);
+ const box = document.getElementById(suggestionsId);
+
+ let timer = null;
+ let selectedPlace = null;
+ let requestNumber = 0;
+
+ input.dataset.placeId = "";
+
+ input.addEventListener("input",()=>{
+
+  selectedPlace = null;
+  input.dataset.placeId = "";
+
+  clearTimeout(timer);
+
+  const query = input.value.trim();
+
+  requestNumber++;
+
+  if(query.length < 2){
+
+   box.classList.remove("visible");
+   box.innerHTML = "";
+
+   return;
+
+  }
+
+  timer = setTimeout(async()=>{
+
+   const currentRequest = requestNumber;
+
+   try{
+
+    const searchParams = new URLSearchParams({
+
+     input:query,
+     region:typeof getRegion === "function" ? getRegion() : getRegion
+
+    });
+
+    const response = await fetch(
+     `${API_BASE}/places/autocomplete?${searchParams.toString()}`
+    );
+
+    const data = await response.json().catch(()=>({}));
+
+    if(!response.ok){
+
+     throw new Error(
+      data.error || data.message || "Location search failed."
+     );
+
+    }
+
+    if(currentRequest !== requestNumber) return;
+
+    const suggestions = data.suggestions || [];
+
+    box.innerHTML = "";
+
+    if(!suggestions.length){
+
+     box.innerHTML =
+      '<div class="suggestion">No locations found in this selected area.</div>';
+
+     box.classList.add("visible");
+
+     return;
+
+    }
+
+    suggestions.forEach(place=>{
+
+     const item = document.createElement("div");
+
+     item.className = "suggestion";
+
+     const strong = document.createElement("strong");
+
+     strong.textContent =
+      place.mainText || place.text || place.address || "";
+
+     const small = document.createElement("small");
+
+     small.textContent =
+      place.secondaryText || place.address || "";
+
+     item.appendChild(strong);
+     item.appendChild(small);
+
+     item.addEventListener("mousedown",event=>{
+
+      event.preventDefault();
+
+      selectedPlace = {
+
+       placeId:place.placeId,
+       address:place.address || place.text || "",
+       location:place.location || null
+
+      };
+
+      input.value = selectedPlace.address;
+
+      input.dataset.placeId =
+       selectedPlace.placeId || "";
+
+      box.classList.remove("visible");
+      box.innerHTML = "";
+
+      updateSummary();
+
+     });
+
+     box.appendChild(item);
+
+    });
+
+    box.classList.add("visible");
+
+   }catch(error){
+
+    if(currentRequest !== requestNumber) return;
+
+    console.error("Location autocomplete error:",error);
+
+    box.innerHTML = "";
+
+    const errorItem = document.createElement("div");
+
+    errorItem.className = "suggestion";
+    errorItem.textContent =
+     "Unable to search locations. Please try again.";
+
+    box.appendChild(errorItem);
+
+    box.classList.add("visible");
+
+   }
+
+  },120);
+
+ });
+
+ input.addEventListener("blur",()=>{
+
+  setTimeout(()=>{
+
+   box.classList.remove("visible");
+
+  },150);
+
+ });
+
+ input.addEventListener("focus",()=>{
+
+  if(box.children.length && input.value.trim().length >= 2){
+
+   box.classList.add("visible");
+
+  }
+
+ });
+
+ input.addEventListener("change",updateSummary);
+
+ return ()=>selectedPlace;
+
+}
+
+
+/* =========================================
+   INITIALIZE LOCATION SEARCH
+   Region is read dynamically so it changes
+   when a new route is selected.
+========================================= */
+
+const getPickupPlace = setupAutocomplete(
+ "pickupAddress",
+ "pickupSuggestions",
+ ()=>apiRouteOrigin
+);
+
+const getDropoffPlace = setupAutocomplete(
+ "dropoffAddress",
+ "dropoffSuggestions",
+ ()=>apiRouteDestination
+);
+
+
+/* =========================================
+   CHILD SEAT FIELDS
+========================================= */
+
+function setupChildSeatFields(){
+
+ for(let i=1;i<=3;i++){
+
+  const typeSelect = document.getElementById(`child${i}Type`);
+  const ageInput = document.getElementById(`child${i}Age`);
+
+  typeSelect.addEventListener("change",()=>{
+
+   const seatRequired = typeSelect.value !== "none";
+
+   ageInput.disabled = !seatRequired;
+   ageInput.required = seatRequired;
+
+   if(!seatRequired){
+
+    ageInput.value = "";
+
+   }
+
+   updateSummary();
+
+  });
+
+  ageInput.addEventListener("input",updateSummary);
+  ageInput.addEventListener("change",updateSummary);
+
+ }
+
+}
+
+setupChildSeatFields();
+
+
+/* =========================================
+   READ AND GROUP CHILD SEATS
+========================================= */
+
+function collectChildSeats(){
+
+ const groupedSeats = {};
+
+ for(let i=1;i<=3;i++){
+
+  const type = document.getElementById(`child${i}Type`).value;
+
+  const ageInput = document.getElementById(`child${i}Age`);
+
+  if(type === "none") continue;
+
+  const age = ageInput.value.trim();
+
+  if(age === ""){
+
+   return {
+    error:`Please enter the age of Child ${i}.`
+   };
+
+  }
+
+  const ageNumber = Number(age);
+
+  if(
+   !Number.isInteger(ageNumber) ||
+   ageNumber < 0 ||
+   ageNumber > 17
+  ){
+
+   return {
+    error:`Please enter a valid age between 0 and 17 for Child ${i}.`
+   };
+
+  }
+
+  if(!groupedSeats[type]){
+
+   groupedSeats[type] = {
+    type:type,
+    quantity:0,
+    ages:[]
+   };
+
+  }
+
+  groupedSeats[type].quantity++;
+  groupedSeats[type].ages.push(ageNumber);
+
+ }
+
+ return {
+  childSeats:Object.values(groupedSeats)
+ };
+
+}
+
+
+/* =========================================
+   SUMMARY
+========================================= */
+
+function updateSummary(){
+
+ const summary = document.getElementById("bookingSummary");
+
+ if(!selectedVehicle || selectedPrice === null){
+
+  summary.innerHTML = "<p>Select a vehicle first.</p>";
+
+  return;
+
+ }
+
+ const info = vehicleInfo[selectedVehicle];
+
+ const transferType =
+  document.querySelector('input[name="transferType"]:checked').value;
+
+ const passengerCount =
+  Number(document.getElementById("passengers").value || 0);
+
+ const largeCount =
+  Number(document.getElementById("largeSuitcases").value || 0);
+
+ const cabinCount =
+  Number(document.getElementById("cabinBags").value || 0);
+
+ const childResult = collectChildSeats();
+
+ const childSeats = childResult.childSeats || [];
+
+ const childText = childSeats.length
+  ? childSeats.map(seat=>
+     `${seat.quantity} ${seat.type} seat(s), ages: ${seat.ages.join(", ")}`
+    ).join("<br>")
+  : "None";
+
+ const pickupAddress =
+  document.getElementById("pickupAddress").value || "Not selected";
+
+ const dropoffAddress =
+  document.getElementById("dropoffAddress").value || "Not selected";
+
+ summary.innerHTML = `
+
+  <div class="summary-line">
+   <span>Route</span>
+   <strong>
+    ${escapeHtml(routeOrigin)} → ${escapeHtml(routeDestination)}
+   </strong>
+  </div>
+
+  <div class="summary-line">
+   <span>Pickup Location</span>
+   <strong>${escapeHtml(pickupAddress)}</strong>
+  </div>
+
+  <div class="summary-line">
+   <span>Drop-off Location</span>
+   <strong>${escapeHtml(dropoffAddress)}</strong>
+  </div>
+
+  <div class="summary-line">
+   <span>Vehicle</span>
+   <strong>${escapeHtml(info.name)}</strong>
+  </div>
+
+  <div class="summary-line">
+   <span>Pickup Date</span>
+   <strong>
+    ${escapeHtml(document.getElementById("pickupDate").value || "Not selected")}
+   </strong>
+  </div>
+
+  <div class="summary-line">
+   <span>Pickup Time</span>
+   <strong>
+    ${escapeHtml(document.getElementById("pickupTime").value || "Not selected")}
+   </strong>
+  </div>
+
+  <div class="summary-line">
+   <span>Passengers</span>
+   <strong>${passengerCount} / ${info.passengers}</strong>
+  </div>
+
+  <div class="summary-line">
+   <span>Large Suitcases</span>
+   <strong>${largeCount} / ${info.large}</strong>
+  </div>
+
+  <div class="summary-line">
+   <span>Cabin Bags</span>
+   <strong>${cabinCount} / ${info.cabin}</strong>
+  </div>
+
+  <div class="summary-line">
+   <span>Child Seats</span>
+   <strong>${childText}</strong>
+  </div>
+
+  <div class="summary-line">
+   <span>Transfer Type</span>
+   <strong>${transferType === "return" ? "Return" : "One Way"}</strong>
+  </div>
+
+  <div class="summary-total">
+   <span>Total Vehicle Price</span>
+   <strong>€${selectedPrice.toLocaleString("en-US")}</strong>
+  </div>
+
+ `;
+
+}
+
+
+/* =========================================
+   UPDATE SUMMARY ON FORM CHANGES
+========================================= */
+
+document.querySelectorAll(
+ "#bookingForm input,#bookingForm select,#bookingForm textarea"
+).forEach(field=>{
+
+ field.addEventListener("input",updateSummary);
+ field.addEventListener("change",updateSummary);
+
+});
+
+
+/* =========================================
+   SUBMIT BOOKING
+========================================= */
+
+document.getElementById("bookingForm").addEventListener(
+ "submit",
+ async event=>{
+
+  event.preventDefault();
+
+  const status = document.getElementById("submitStatus");
+  const button = document.getElementById("submitBtn");
+
+  hideStatus(status);
+
+  if(!selectedVehicle || !selectedVehicleDbType){
+
+   showStatus(
+    status,
+    "Please select a vehicle first.",
+    "error"
+   );
+
+   return;
+
+  }
+
+  const pickupPlace = getPickupPlace();
+  const dropoffPlace = getDropoffPlace();
+
+  if(!pickupPlace || !pickupPlace.placeId){
+
+   showStatus(
+    status,
+    "Please select the pickup location from the suggestions.",
+    "error"
+   );
+
+   document.getElementById("pickupAddress").focus();
+
+   return;
+
+  }
+
+  if(!dropoffPlace || !dropoffPlace.placeId){
+
+   showStatus(
+    status,
+    "Please select the drop-off location from the suggestions.",
+    "error"
+   );
+
+   document.getElementById("dropoffAddress").focus();
+
+   return;
+
+  }
+
+  const passengers =
+   Number(document.getElementById("passengers").value);
+
+  const largeSuitcases =
+   Number(document.getElementById("largeSuitcases").value || 0);
+
+  const cabinBags =
+   Number(document.getElementById("cabinBags").value || 0);
+
+  const info = vehicleInfo[selectedVehicle];
+
+  if(
+   !Number.isInteger(passengers) ||
+   passengers < 1 ||
+   passengers > info.passengers
+  ){
+
+   showStatus(
+    status,
+    `This vehicle allows a maximum of ${info.passengers} passengers.`,
+    "error"
+   );
+
+   return;
+
+  }
+
+  if(
+   largeSuitcases < 0 ||
+   largeSuitcases > info.large ||
+   cabinBags < 0 ||
+   cabinBags > info.cabin
+  ){
+
+   showStatus(
+    status,
+    "The selected vehicle does not have enough luggage capacity.",
+    "error"
+   );
+
+   return;
+
+  }
+
+  const childResult = collectChildSeats();
+
+  if(childResult.error){
+
+   showStatus(status,childResult.error,"error");
+
+   return;
+
+  }
+
+  const childSeats = childResult.childSeats;
+
+  const pickupDate =
+   document.getElementById("pickupDate").value;
+
+  const pickupTime =
+   document.getElementById("pickupTime").value;
+
+  if(!pickupDate || !pickupTime){
+
+   showStatus(
+    status,
+    "Please enter the pickup date and time.",
+    "error"
+   );
+
+   return;
+
+  }
+
+  const transferType =
+   document.querySelector('input[name="transferType"]:checked').value;
+
+  const returnDate =
+   document.getElementById("returnDate").value;
+
+  const returnTime =
+   document.getElementById("returnTime").value;
+
+  if(transferType === "return"){
+
+   if(!returnDate || !returnTime){
+
+    showStatus(
+     status,
+     "Please enter the return date and time.",
+     "error"
+    );
+
+    return;
+
+   }
+
+   if(
+    new Date(`${returnDate}T${returnTime}`) <=
+    new Date(`${pickupDate}T${pickupTime}`)
+   ){
+
+    showStatus(
+     status,
+     "The return date and time must be after pickup.",
+     "error"
+    );
+
+    return;
+
+   }
+
+  }
+
+
+  /* =====================================
+     BOOKING PAYLOAD
+  ===================================== */
+
+  const payload = {
+
+   routeOrigin:apiRouteOrigin,
+   routeDestination:apiRouteDestination,
+
+   pickupDate:pickupDate,
+   pickupTime:pickupTime,
+
+   pickupPlaceId:pickupPlace.placeId,
+   pickupAddress:pickupPlace.address,
+
+   dropoffPlaceId:dropoffPlace.placeId,
+   dropoffAddress:dropoffPlace.address,
+
+   transferType:transferType,
+
+   returnDate:
+    transferType === "return" ? returnDate : null,
+
+   returnTime:
+    transferType === "return" ? returnTime : null,
+
+   passengers:passengers,
+
+   vehicleType:selectedVehicleDbType,
+
+   childSeats:childSeats,
+
+   largeSuitcases:largeSuitcases,
+   cabinBags:cabinBags,
+
+   flightNumber:
+    document.getElementById("flightNumber").value.trim(),
+
+   customer:{
+
+    name:
+     document.getElementById("customerName").value.trim(),
+
+    email:
+     document.getElementById("customerEmail").value.trim(),
+
+    phone:
+     document.getElementById("customerPhone").value.trim(),
+
+    country:
+     document.getElementById("customerCountry").value.trim()
+
+   },
+
+   notes:
+    document.getElementById("notes").value.trim()
+
+  };
+
+
+  /* =====================================
+     SEND REQUEST
+  ===================================== */
+
+  button.disabled = true;
+  button.textContent = "SUBMITTING YOUR BOOKING...";
+
+  try{
+
+   const response = await fetch(`${API_BASE}/bookings`,{
+
+    method:"POST",
+
+    headers:{
+     "Content-Type":"application/json"
+    },
+
+    body:JSON.stringify(payload)
+
+   });
+
+   const result = await response.json().catch(()=>({}));
+
+   if(!response.ok){
+
+    throw new Error(
+     result.error ||
+     result.message ||
+     "The booking could not be submitted."
+    );
+
+   }
+
+   const reference =
+    result.booking?.booking_reference ||
+    result.booking_reference ||
+    result.reference ||
+    result.booking?.id ||
+    result.id ||
+    "";
+
+   formPanel.innerHTML = `
+
+    <div style="text-align:center;padding:35px 10px">
+
+     <div style="font-size:45px;color:#465b45">✓</div>
+
+     <div class="eyebrow">BOOKING REQUEST RECEIVED</div>
+
+     <h2 style="
+      font-family:'Cormorant Garamond',serif;
+      font-size:38px;
+      margin:10px 0
+     ">
+      Thank You!
+     </h2>
+
+     <p style="font-size:13px;color:#777d74">
+      Your booking request has been submitted successfully.
+     </p>
+
+     ${reference ? `
+
+      <div class="booking-summary" style="margin:22px 0">
+
+       <span style="font-size:10px;color:#777">
+        BOOKING REFERENCE
+       </span>
+
+       <h3 style="font-size:22px;margin-top:5px">
+        ${escapeHtml(reference)}
+       </h3>
+
+      </div>
+
+     ` : ""}
+
+     <p style="font-size:12px;color:#777d74">
+      Iceland Transfer has received your request. No payment has been taken.
+     </p>
+
+     <a href="index.html" class="submit-btn" style="
+      display:inline-block;
+      width:auto;
+      padding:13px 28px;
+      margin-top:25px
+     ">
+      BACK TO HOME
+     </a>
+
+    </div>
+
+   `;
+
+   formPanel.scrollIntoView({
+    behavior:"smooth"
+   });
+
+  }catch(error){
+
+   console.error("Booking submission error:",error);
+
+   showStatus(status,error.message,"error");
+
+   button.disabled = false;
+   button.textContent = "SEND BOOKING REQUEST";
+
+  }
+
+ }
+);
+
+
+/* =========================================
+   ROUTE PICKER FOR GENERIC BOOK NOW LINKS
+========================================= */
+
+const routePickerPanel = document.getElementById("routePickerPanel");
+const routeOriginSelect = document.getElementById("routeOriginSelect");
+const routeDestinationSelect = document.getElementById("routeDestinationSelect");
+const loadSelectedRouteBtn = document.getElementById("loadSelectedRouteBtn");
+
+let availableRouteOptions = [];
+
+
+function updateDestinationOptions(){
+
+ const selectedOrigin = routeOriginSelect.value;
+
+ const destinations = [...new Set(
+  availableRouteOptions
+   .filter(route => route.origin === selectedOrigin)
+   .map(route => route.destination)
+ )].sort((a,b)=>a.localeCompare(b));
+
+ routeDestinationSelect.innerHTML =
+  '<option value="">Select a destination</option>';
+
+ destinations.forEach(destination=>{
+
+  const option = document.createElement("option");
+
+  option.value = destination;
+  option.textContent = destination;
+
+  routeDestinationSelect.appendChild(option);
+
+ });
+
+ routeDestinationSelect.disabled = destinations.length === 0;
+ loadSelectedRouteBtn.disabled = true;
+
+}
+
+
+async function initializeRouteSelection(){
+
+ if(routeOrigin && routeDestination){
+
+  routePickerPanel.hidden = true;
+
+  loadVehicles();
+
+  return;
+
+ }
+
+ routePickerPanel.hidden = false;
+
+ showStatus(
+  vehicleStatus,
+  "Choose an origin and destination to load the available vehicles.",
+  "info"
+ );
+
+ try{
+
+  const response = await fetch(`${API_BASE}/routes/options`);
+
+  const data = await response.json().catch(()=>({}));
+
+  if(!response.ok){
+
+   throw new Error(
+    data.error || `Server error (${response.status})`
+   );
+
+  }
+
+  availableRouteOptions = Array.isArray(data.routes)
+   ? data.routes
+   : [];
+
+  if(!availableRouteOptions.length){
+
+   throw new Error("No bookable routes were returned by the server.");
+
+  }
+
+  const origins = [...new Set(
+   availableRouteOptions.map(route=>route.origin)
+  )].sort((a,b)=>a.localeCompare(b));
+
+  routeOriginSelect.innerHTML =
+   '<option value="">Select an origin</option>';
+
+  origins.forEach(origin=>{
+
+   const option = document.createElement("option");
+
+   option.value = origin;
+   option.textContent = origin;
+
+   routeOriginSelect.appendChild(option);
+
+  });
+
+  routeOriginSelect.addEventListener(
+   "change",
+   updateDestinationOptions
+  );
+
+  routeDestinationSelect.addEventListener("change",()=>{
+
+   loadSelectedRouteBtn.disabled =
+    !routeDestinationSelect.value;
+
+  });
+
+
+  loadSelectedRouteBtn.addEventListener("click",()=>{
+
+   const selectedOrigin = routeOriginSelect.value;
+   const selectedDestination = routeDestinationSelect.value;
+
+   if(!selectedOrigin || !selectedDestination) return;
+
+   /*
+    Update the route variables.
+    They are let, not const, so this works.
+   */
+
+   routeOrigin = selectedOrigin;
+   routeDestination = selectedDestination;
+
+   apiRouteOrigin = normalizeRouteName(routeOrigin);
+   apiRouteDestination = normalizeRouteName(routeDestination);
+
+   document.getElementById("routeOrigin").textContent =
+    routeOrigin;
+
+   document.getElementById("routeDestination").textContent =
+    routeDestination;
+
+
+   /* Reset previous vehicle selection */
+
+   selectedVehicle = null;
+   selectedVehicleDbType = null;
+   selectedPrice = null;
+
+   routeDistance = null;
+   routeDuration = null;
+
+   vehicleGrid.innerHTML = "";
+
+   formPanel.classList.remove("visible");
+
+   document.getElementById("selectedVehicleSummary").innerHTML = "";
+   document.getElementById("bookingSummary").innerHTML =
+    "<p>Select a vehicle first.</p>";
+
+   /*
+    Clear old addresses and place IDs.
+   */
+
+   document.getElementById("pickupAddress").value = "";
+   document.getElementById("dropoffAddress").value = "";
+
+   document.getElementById("pickupAddress").dataset.placeId = "";
+   document.getElementById("dropoffAddress").dataset.placeId = "";
+
+   document.getElementById("pickupSuggestions").innerHTML = "";
+   document.getElementById("dropoffSuggestions").innerHTML = "";
+
+   document.getElementById("pickupSuggestions").classList.remove("visible");
+   document.getElementById("dropoffSuggestions").classList.remove("visible");
+
+
+   routePickerPanel.hidden = true;
+
+   loadVehicles();
+
+   document.getElementById("vehiclesPanel").scrollIntoView({
+    behavior:"smooth",
+    block:"start"
+   });
+
+  });
+
+ }catch(error){
+
+  console.error("Route options error:",error);
+
+  routeOriginSelect.innerHTML =
+   '<option value="">Routes could not be loaded</option>';
+
+  showStatus(
+   vehicleStatus,
+   "Unable to load routes: " + error.message,
+   "error"
+  );
+
+ }
+
+}
+
+
+/* =========================================
+   INITIAL LOAD
+========================================= */
+
+initializeRouteSelection();
+
+</script>
+
+</body>
+</html>

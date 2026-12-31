@@ -1,0 +1,115 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Custom Tours | ICELAND TRANSFER</title>
+
+<meta name="description" content="Create your own private Iceland journey with ICELAND TRANSFER. Share your interests and travel plans to receive a tailored itinerary.">
+
+<link rel="stylesheet" href="css/tours.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<script defer src="js/custom.js"></script>
+<script defer src="js/site.js"></script>
+
+</head><body><main><!-- Hero Section -->
+<section class="detail-hero" style="--hero:url('images/iceland-adventure.jpg')">
+    <div class="container">
+        <span class="eyebrow">BESPOKE ICELAND TRAVEL</span>
+        <h1>Your journey,<br>your own way.</h1>
+        <p>Tell us what inspires you and we will help shape a private itinerary.</p>
+    </div>
+</section>
+
+<!-- Custom Tour Form -->
+<section class="section">
+    <div class="container">
+
+        <form class="form-shell" id="customForm">
+
+            <div class="section-heading">
+                <h2>Plan your Iceland adventure</h2>
+                <p>Share your travel dates, interests and group details. We will follow up with a tailored proposal.</p>
+            </div>
+
+            <div class="form-grid">
+
+                <label>
+                    Your name
+                    <input type="text" name="name" required>
+                </label>
+
+                <label>
+                    Email
+                    <input type="email" name="email" required>
+                </label>
+
+                <label>
+                    Phone
+                    <input type="tel" name="phone" required>
+                </label>
+
+                <label>
+                    Travel start date
+                    <input type="date" name="startDate" required>
+                </label>
+
+                <label>
+                    Number of days
+                    <input type="number" name="days" min="1" max="21" value="1">
+                </label>
+
+                <label>
+                    Passengers
+                    <input type="number" name="passengers" min="1" max="50" value="2">
+                </label>
+
+                <label>
+                    Interests
+                    <select name="interest">
+                        <option>Waterfalls and nature</option>
+                        <option>Glaciers and ice caves</option>
+                        <option>Volcanoes and hot springs</option>
+                        <option>Northern Lights</option>
+                        <option>Photography and scenic drives</option>
+                        <option>A little of everything</option>
+                    </select>
+                </label>
+
+                <label>
+                    Preferred pace
+                    <select name="pace">
+                        <option>Relaxed sightseeing</option>
+                        <option>Balanced</option>
+                        <option>Full days and many stops</option>
+                    </select>
+                </label>
+
+            </div>
+
+            <label style="display:block;margin-top:18px">
+                Tell us about your ideal trip
+
+                <textarea
+                    class="form-control"
+                    name="details"
+                    rows="5"
+                    placeholder="Places you would love to visit and any special requests..."
+                ></textarea>
+            </label>
+
+            <button class="button" type="submit">
+                Send itinerary inquiry →
+            </button>
+
+            <div class="status" id="customStatus"></div>
+
+        </form>
+
+    </div>
+</section>
+
+</main></body>
+</html>

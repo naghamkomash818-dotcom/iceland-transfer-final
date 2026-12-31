@@ -1,0 +1,547 @@
+<!doctype html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>ICELAND TRANSFER | Private Tours & Journeys</title>
+<meta name="description" content="Private day tours, multi-day journeys and airport transfers in Iceland."><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/tours.css"><style>
+:root {
+    --home-cream: #f5f1e8;
+    --home-green: #293c2e;
+    --home-gold: #b99b61;
+}
+
+/* HERO */
+
+.hero-home {
+    position: relative;
+    min-height: 500px;
+    height: 500px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    overflow: hidden;
+    isolation: isolate;
+    padding: 45px 8% 85px;
+    background-position: center 48%;
+    background-size: cover;
+    text-align: left;
+}
+
+.hero-home::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(20,32,29,.68) 0%,
+        rgba(20,32,29,.35) 48%,
+        rgba(20,32,29,.08) 100%
+    );
+    z-index: -1;
+}
+
+.hero-home::after {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    left: 0;
+    bottom: -1px;
+    width: 100%;
+    height: 58px;
+    background: var(--home-cream);
+    clip-path: polygon(
+        0 45%, 12% 68%, 25% 78%, 38% 62%,
+        52% 40%, 66% 38%, 80% 54%, 91% 65%,
+        100% 42%, 100% 100%, 0 100%
+    );
+}
+
+.hero-copy {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    max-width: 650px;
+    margin: 0;
+    text-align: left;
+}
+
+.hero-copy .eyebrow {
+    color: #d7bd88;
+    letter-spacing: 2.5px;
+    font-size: 9px;
+    font-weight: 500;
+}
+
+.hero-copy h1 {
+    color: #fffdf9;
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(39px, 4.5vw, 58px);
+    font-weight: 500;
+    line-height: 1;
+    margin: 15px 0;
+}
+
+.hero-copy h1 em {
+    font-weight: 400;
+}
+
+.hero-copy p {
+    color: rgba(255,255,255,.9);
+    max-width: 470px;
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+.hero-home .hero-actions {
+    display: none !important;
+}
+
+/* IMAGE + TEXT SECTIONS */
+
+.split-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: clamp(35px, 6vw, 75px);
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 25px 0;
+}
+
+.split-copy {
+    max-width: 490px;
+}
+
+.split-copy .eyebrow {
+    color: var(--home-gold);
+    letter-spacing: 2.5px;
+    font-size: 9px;
+    font-weight: 600;
+}
+
+.split-copy h2 {
+    font-family: "Cormorant Garamond", serif;
+    color: var(--home-green);
+    font-size: clamp(36px, 3.8vw, 49px);
+    line-height: 1.08;
+    font-weight: 500;
+    margin: 16px 0;
+}
+
+.split-copy p {
+    color: #77766f;
+    font-size: 13px;
+    line-height: 1.9;
+    max-width: 450px;
+    margin-bottom: 24px;
+}
+
+/* CIRCULAR IMAGE COMPOSITION */
+
+.split-image {
+    width: 100%;
+    max-width: 490px;
+    height: 390px;
+    position: relative;
+    justify-self: center;
+    overflow: visible;
+    background: transparent;
+}
+
+.split-image img {
+    position: absolute;
+    display: block;
+    object-fit: cover;
+    border-radius: 50%;
+    box-shadow: 0 12px 35px rgba(35,48,37,.13);
+    border: 6px solid var(--home-cream);
+    transition: transform .5s ease;
+}
+
+/* Main circle */
+
+.split-image img:nth-child(1) {
+    width: 300px;
+    height: 300px;
+    left: 75px;
+    top: 35px;
+    z-index: 2;
+}
+
+/* Top circle */
+
+.split-image img:nth-child(2) {
+    width: 155px;
+    height: 155px;
+    right: 0;
+    top: 0;
+    z-index: 3;
+}
+
+/* Bottom circle */
+
+.split-image img:nth-child(3) {
+    width: 175px;
+    height: 175px;
+    left: 0;
+    bottom: 0;
+    z-index: 3;
+}
+
+.split-image:hover img:nth-child(1) {
+    transform: scale(1.025);
+}
+
+/* Airport section */
+
+.airport-section .split-image img:nth-child(1) {
+    left: 110px;
+}
+
+.airport-section .split-image img:nth-child(2) {
+    right: 5px;
+    left: auto;
+}
+
+.airport-section .split-image img:nth-child(3) {
+    left: 5px;
+}
+
+/* Buttons */
+
+.split-copy .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 12px 23px;
+    background: var(--home-green);
+    color: white;
+    border: 1px solid var(--home-green);
+    font-size: 10px;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: .3s ease;
+}
+
+.split-copy .button:hover {
+    background: var(--home-gold);
+    border-color: var(--home-gold);
+}
+
+.split-copy .button-outline {
+    background: transparent;
+    color: var(--home-green);
+    border-color: rgba(41,60,46,.35);
+}
+
+.split-copy .button-outline:hover {
+    color: white;
+    background: var(--home-green);
+}
+
+/* SECTIONS */
+
+.section {
+    padding-top: 70px;
+    padding-bottom: 70px;
+}
+
+.cream-band {
+    background: var(--home-cream);
+}
+
+.section-heading {
+    margin-bottom: 38px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+
+    .hero-home {
+        height: 450px;
+        min-height: 450px;
+        padding: 45px 7% 75px;
+    }
+
+    .split-section {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .split-copy {
+        max-width: 650px;
+    }
+
+    .split-image {
+        max-width: 470px;
+        width: 100%;
+        height: 360px;
+    }
+
+    .airport-section .split-image {
+        order: 2;
+    }
+
+    .airport-section .split-copy {
+        order: 1;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .hero-home {
+        height: 420px;
+        min-height: 420px;
+        padding: 40px 24px 70px;
+        background-position: center;
+    }
+
+    .hero-home::after {
+        height: 45px;
+    }
+
+    .hero-copy h1 {
+        font-size: 39px;
+    }
+
+    .hero-copy p {
+        font-size: 12px;
+        max-width: 330px;
+    }
+
+    .section {
+        padding: 50px 20px;
+    }
+
+    .split-section {
+        padding: 10px 0;
+    }
+
+    .split-copy h2 {
+        font-size: 38px;
+    }
+
+    .split-image {
+        height: 290px;
+        max-width: 350px;
+    }
+
+    .split-image img:nth-child(1) {
+        width: 225px;
+        height: 225px;
+        left: 65px;
+        top: 30px;
+    }
+
+    .split-image img:nth-child(2) {
+        width: 115px;
+        height: 115px;
+        right: 0;
+        top: 0;
+    }
+
+    .split-image img:nth-child(3) {
+        width: 125px;
+        height: 125px;
+        left: 0;
+        bottom: 0;
+    }
+
+    .airport-section .split-image img:nth-child(1) {
+        left: 65px;
+    }
+
+    .split-copy p {
+        font-size: 12px;
+    }
+}
+</style><script defer src="data/tours.js"></script><script defer src="js/site.js"></script></head><body><main><!-- HERO --><section class="hero-home">
+    <div class="hero-copy">
+        <span class="eyebrow">PRIVATE EXPERIENCES · ICELAND</span>    <h1>
+        Discover Iceland.<br>
+        <em>At your own pace.</em>
+    </h1>
+
+    <p>
+        Thoughtfully planned private journeys through waterfalls,
+        glaciers, volcanic landscapes and the quiet beauty of Iceland.
+    </p>
+</div>
+
+</section><!-- INTRODUCTION --><section class="section"><div class="container split-section">
+
+    <div class="split-copy">
+
+        <span class="eyebrow">A MORE PERSONAL WAY TO TRAVEL</span>
+
+        <h2>Your Iceland story, beautifully arranged.</h2>
+
+        <p>
+            Travel privately with a professional driver, a comfortable
+            vehicle and the flexibility to enjoy each stop at your own
+            rhythm. Choose a day experience, a multi-day adventure or
+            a journey designed around your interests.
+        </p>
+
+        <a class="button" href="about.html">
+            Discover our approach
+        </a>
+
+    </div>
+
+    <div class="split-image">
+
+        <img src="images/iceland-road.jpg"
+             alt="Icelandic mountain road">
+
+        <img src="images/glacier.jpg"
+             alt="Icelandic glacier">
+
+        <img src="images/northern-lights.jpg"
+             alt="Northern lights in Iceland">
+
+    </div>
+
+</div>
+
+</section><!-- PRIVATE DAY TOURS --><section class="section cream-band"><div class="container">
+
+    <div class="section-heading">
+
+        <span class="eyebrow">CURATED EXPERIENCES</span>
+
+        <h2>Private day tours</h2>
+
+        <p>
+            Six carefully planned journeys from Reykjavík,
+            each designed for your group.
+        </p>
+
+    </div>
+
+    <div class="tour-grid" data-tour-grid="day"></div>
+
+    <p style="text-align:center;margin-top:34px">
+        <a class="button" href="tours.html">
+            View all day tours
+        </a>
+    </p>
+
+</div>
+
+</section><!-- MULTI-DAY TOURS --><section class="section"><div class="container">
+
+    <div class="section-heading">
+
+        <span class="eyebrow">TAKE MORE TIME</span>
+
+        <h2>Multi-day adventures</h2>
+
+        <p>
+            Explore further with thoughtfully paced itineraries
+            across several days.
+        </p>
+
+    </div>
+
+    <div class="tour-grid" data-tour-grid="multi"></div>
+
+</div>
+
+</section><!-- AIRPORT TRANSFERS --><section class="section cream-band airport-section"><div class="container split-section">
+
+    <div class="split-image">
+
+        <img src="images/airport-transfer.jpg"
+             alt="Private airport transfer in Iceland">
+
+        <img src="images/Keflavik-Airport.jpg"
+             alt="Keflavik airport in Iceland">
+
+        <img src="images/private-transfer.jpg"
+             alt="Private transfer vehicle in Iceland">
+
+    </div>
+
+    <div class="split-copy">
+
+        <span class="eyebrow">ARRIVE IN COMFORT</span>
+
+        <h2>Private airport transfers</h2>
+
+        <p>
+            Door-to-door journeys between Keflavík Airport,
+            Reykjavík and selected destinations, with a choice
+            of vehicle for your group.
+        </p>
+
+        <div class="hero-actions">
+
+            <a class="button" href="airport-transfers.html">
+                Airport transfers
+            </a>
+
+            <a class="button button-outline" href="booking.html">
+                All Iceland route transfers
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+</section><!-- OUR FLEET --><section class="section"><div class="container">
+
+    <div class="section-heading">
+
+        <span class="eyebrow">OUR FLEET</span>
+
+        <h2>Comfort for every group</h2>
+
+        <p>
+            Choose the vehicle category that best suits your party
+            and luggage.
+        </p>
+
+    </div>
+
+    <div class="fleet-grid">
+
+        <article class="fleet-card">
+            <img src="images/private-standard.jpg" alt="Sedan">
+            <h3>Sedan</h3>
+            <p>1–3 passengers · 3 bags</p>
+        </article>
+
+        <article class="fleet-card">
+            <img src="images/private-sub.jpg" alt="SUV">
+            <h3>SUV</h3>
+            <p>1–4 passengers · 4 bags</p>
+        </article>
+
+        <article class="fleet-card">
+            <img src="images/private-comfort.jpg" alt="Mini Van">
+            <h3>Mini Van</h3>
+            <p>1–6 passengers · 6 bags</p>
+        </article>
+
+        <article class="fleet-card">
+            <img src="images/private-van.jpg" alt="Van">
+            <h3>Van</h3>
+            <p>1–8 passengers · 8 bags</p>
+        </article>
+
+    </div>
+
+</div>
+
+</section></main></body>
+</html>

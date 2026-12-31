@@ -1,0 +1,608 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reykholt Private Transfers | Iceland Transfer</title>
+<meta name="description" content="Book a private transfer from Reykholt to Keflavik Airport, Reykjavik and Skarfabakki Harbour with Iceland Transfer."><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+ --green:#465b45;
+ --deep-green:#293c2e;
+ --cream:#f5f1e8;
+ --gold:#b99b61;
+ --white:#fffdf9;
+ --text:#303a31;
+ --muted:#777d73;
+}
+html{scroll-behavior:smooth}
+body{
+ font-family:'DM Sans',sans-serif;
+ color:var(--text);
+ background:var(--white);
+ line-height:1.6;
+}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit}
+
+header{
+ position:absolute;
+ top:0;left:0;width:100%;
+ z-index:10;
+ background:transparent;
+}
+.nav-container{
+ max-width:1240px;
+ margin:auto;
+ padding:17px 30px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:25px;
+}
+.logo img{width:155px;height:auto;display:block}
+nav{
+ display:flex;
+ align-items:center;
+ gap:23px;
+ color:#fff;
+ font-size:12px;
+ font-weight:600;
+}
+nav a{transition:.25s}
+nav a:hover{color:#e2c58d}
+.nav-book{
+ background:var(--gold);
+ color:#fff;
+ padding:11px 20px;
+ border-radius:4px;
+}
+.menu-toggle{
+ display:none;
+ border:0;
+ background:none;
+ color:white;
+ font-size:27px;
+ cursor:pointer;
+}
+
+.hero{
+ height:510px;
+ min-height:440px;
+ position:relative;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+
+ background-image:url('images/Reykholt.jpg') !important;
+ background-size:cover !important;
+ background-position:center center !important;
+ background-repeat:no-repeat !important;
+
+ filter:none !important;
+ opacity:1 !important;
+ -webkit-filter:none !important;
+ overflow:hidden;
+ isolation:isolate;
+}
+.hero::before,
+.hero::after{
+ content:none !important;
+ display:none !important;
+ background:none !important;
+ filter:none !important;
+ opacity:0 !important;
+}
+.hero-content{
+ position:relative;
+ z-index:2;
+ color:#fff;
+ padding:100px 20px 70px;
+}
+.hero-content .eyebrow{
+ text-transform:uppercase;
+ letter-spacing:4px;
+ font-size:11px;
+ margin-bottom:15px;
+}
+.hero h1{
+ font-family:'Cormorant Garamond',serif;
+ font-size:clamp(48px,7vw,78px);
+ line-height:1;
+ font-weight:600;
+ text-shadow:0 2px 5px rgba(0,0,0,.12);
+ margin-bottom:18px;
+}
+.hero-content p{
+ font-size:14px;
+ letter-spacing:.5px;
+ text-shadow:0 2px 5px rgba(0,0,0,.12);
+}
+.hero-wave{
+ position:absolute;
+ bottom:-1px;
+ left:0;
+ width:100%;
+ height:95px;
+ display:block;
+ z-index:3;
+}
+.hero-wave path{fill:var(--white)}
+
+.container{max-width:1160px;margin:auto;padding-left:25px;padding-right:25px}
+.intro{
+ padding:55px 0 42px;
+ text-align:center;
+}
+.eyebrow{
+ color:var(--gold);
+ font-size:11px;
+ font-weight:700;
+ letter-spacing:3px;
+ text-transform:uppercase;
+}
+.section-title{
+ font-family:'Cormorant Garamond',serif;
+ color:var(--deep-green);
+ font-size:clamp(35px,5vw,49px);
+ line-height:1.12;
+ margin:10px 0 17px;
+}
+.intro-copy{
+ max-width:780px;
+ margin:0 auto;
+ color:#70766d;
+ font-size:14px;
+ line-height:1.9;
+}
+.route-summary{
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:12px;
+ margin-top:27px;
+}
+.summary-item{
+ background:var(--cream);
+ border:1px solid #e9e2d5;
+ border-radius:5px;
+ padding:12px 20px;
+ min-width:150px;
+ font-size:12px;
+ color:var(--deep-green);
+}
+.summary-item strong{
+ display:block;
+ font-family:'Cormorant Garamond',serif;
+ font-size:23px;
+ color:var(--green);
+}
+
+.routes-section{padding:35px 0 85px}
+.routes-heading{text-align:center;margin-bottom:35px}
+.routes-grid{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:25px;
+}
+.route-card{
+ background:#fff;
+ border:1px solid #eee9df;
+ border-radius:7px;
+ overflow:hidden;
+ box-shadow:0 8px 25px rgba(35,48,37,.055);
+ transition:transform .25s,box-shadow .25s;
+}
+.route-card:hover{
+ transform:translateY(-5px);
+ box-shadow:0 14px 30px rgba(35,48,37,.1);
+}
+.route-image{
+ width:100%;
+ height:190px;
+ object-fit:cover;
+ display:block;
+}
+.route-body{padding:22px}
+.route-body h3{
+ font-family:'Cormorant Garamond',serif;
+ font-size:27px;
+ color:var(--deep-green);
+ margin-bottom:8px;
+}
+.route-description{
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.7;
+ min-height:62px;
+}
+.route-meta{
+ display:flex;
+ gap:15px;
+ flex-wrap:wrap;
+ padding:13px 0;
+ margin:12px 0;
+ border-top:1px solid #eee9df;
+ border-bottom:1px solid #eee9df;
+ color:#687166;
+ font-size:11px;
+}
+.route-meta span{display:flex;align-items:center;gap:5px}
+.price-title{
+ font-size:10px;
+ letter-spacing:1.5px;
+ text-transform:uppercase;
+ color:var(--gold);
+ font-weight:700;
+ margin-bottom:10px;
+}
+.price-row{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:7px 0;
+ border-bottom:1px solid #f1eee8;
+ font-size:12px;
+}
+.price-row:last-of-type{border-bottom:0}
+.price-row span:first-child{color:#737a70}
+.price-row strong{color:var(--deep-green);font-size:14px}
+.unavailable{color:#aaa!important;font-weight:500!important}
+.book-button{
+ display:block;
+ width:100%;
+ text-align:center;
+ background:var(--green);
+ color:#fff;
+ border-radius:4px;
+ padding:12px 15px;
+ margin-top:18px;
+ font-size:12px;
+ font-weight:700;
+ transition:.25s;
+}
+.book-button:hover{background:var(--deep-green)}
+
+.cta{
+ margin:0 25px 80px;
+ border-radius:8px;
+ min-height:270px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ color:#fff;
+ padding:45px 20px;
+ background:
+ linear-gradient(rgba(35,54,39,.72),rgba(35,54,39,.72)),
+ url('images/iceland-road.jpg') center/cover no-repeat;
+}
+.cta-content{max-width:650px}
+.cta h2{
+ font-family:'Cormorant Garamond',serif;
+ font-size:clamp(34px,5vw,48px);
+ margin-bottom:10px;
+}
+.cta p{font-size:13px;margin-bottom:22px;color:#f5f1e8}
+.cta a{
+ display:inline-block;
+ background:var(--gold);
+ color:#fff;
+ padding:12px 25px;
+ border-radius:4px;
+ font-size:12px;
+ font-weight:700;
+}
+
+footer{
+ background:var(--deep-green);
+ color:#e8e8df;
+ padding:55px 25px 22px;
+}
+.footer-grid{
+ max-width:1160px;
+ margin:auto;
+ display:grid;
+ grid-template-columns:1.5fr 1fr 1fr 1fr;
+ gap:35px;
+}
+.footer-logo{width:145px;margin-bottom:17px}
+.footer-about p{
+ color:#c2c9bd;
+ font-size:12px;
+ line-height:1.9;
+ max-width:280px;
+}
+.footer-column h4{
+ color:#d5b77d;
+ font-size:12px;
+ letter-spacing:1.5px;
+ text-transform:uppercase;
+ margin-bottom:17px;
+}
+.footer-column a{
+ display:block;
+ color:#d0d6cb;
+ font-size:12px;
+ margin-bottom:10px;
+ transition:.2s;
+}
+.footer-column a:hover{color:#e3c58c}
+.footer-bottom{
+ max-width:1160px;
+ margin:38px auto 0;
+ padding-top:18px;
+ border-top:1px solid rgba(255,255,255,.15);
+ color:#bfc7ba;
+ font-size:11px;
+ text-align:center;
+}
+
+@media(max-width:900px){
+ nav{gap:13px;font-size:11px}
+ .routes-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .footer-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:650px){
+ .nav-container{padding:14px 20px}
+ .logo img{width:130px}
+ .menu-toggle{display:block}
+ nav{
+  display:none;
+  position:absolute;
+  top:65px;left:0;width:100%;
+  padding:22px;
+  background:var(--deep-green);
+  flex-direction:column;
+  align-items:stretch;
+  gap:15px;
+ }
+ nav.open{display:flex}
+ nav a{font-size:13px}
+ .nav-book{text-align:center}
+ .hero{height:440px;min-height:440px}
+ .hero-wave{height:65px}
+ .intro{padding-top:35px}
+ .routes-grid{grid-template-columns:1fr}
+ .route-image{height:210px}
+ .route-description{min-height:0}
+ .cta{margin:0 15px 55px}
+ .footer-grid{grid-template-columns:1fr 1fr;gap:28px 18px}
+}
+@media(max-width:390px){
+ .footer-grid{grid-template-columns:1fr}
+}
+</style>
+<style id="site-directory-styles">
+.site-directory{background:#f5f1e8;padding:42px 24px;margin:0;color:#293c2e;border-top:1px solid rgba(41,60,46,.12)}
+.site-directory-inner{max-width:1200px;margin:0 auto}
+.site-directory-heading{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:24px;flex-wrap:wrap}
+.site-directory-kicker{display:block;color:#9b8050;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px}
+.site-directory h2{font-family:Georgia,serif;font-weight:500;font-size:clamp(26px,3vw,38px);color:#293c2e;margin:0}
+.site-directory-intro{font-size:13px;color:#667267;margin:8px 0 0;line-height:1.7}
+.site-directory-groups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.site-directory-group{background:#fffdf9;border:1px solid rgba(41,60,46,.1);border-radius:12px;padding:18px 18px 16px;min-width:0}
+.site-directory-group h3{font-family:Georgia,serif;font-size:20px;font-weight:500;color:#465b45;margin:0 0 13px;padding-bottom:10px;border-bottom:1px solid #e8e4da}
+.site-directory-group a{display:block;color:#536354;text-decoration:none;font-size:13px;line-height:1.45;padding:5px 0;transition:color .2s,transform .2s}
+.site-directory-group a:hover{color:#a1834c;transform:translateX(3px)}
+.site-directory-shortcut{position:fixed;right:20px;bottom:20px;z-index:9999;background:#293c2e;color:#fffdf9!important;text-decoration:none!important;padding:12px 17px;border-radius:30px;font:600 12px/1.2 Arial,sans-serif;letter-spacing:.2px;box-shadow:0 5px 22px rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.2)}
+.site-directory-shortcut:hover{background:#465b45}
+@media(max-width:950px){.site-directory-groups{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.site-directory{padding:32px 16px}.site-directory-groups{grid-template-columns:1fr}.site-directory-group{padding:16px}.site-directory-shortcut{right:12px;bottom:12px;padding:11px 14px;font-size:11px}}
+</style>
+</head><body><header>
+ <div class="nav-container">
+  <a class="logo" href="index.html">
+   <img src="images/logo.jpg" alt="Iceland Transfer">
+  </a><button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+
+  <nav id="mainNav">
+   <a href="index.html">Home</a>
+   <a href="about.html">About</a>
+   <a href="transfers.html">Transfers</a>
+   <a href="airport-transportation.html">Airport</a>
+   <a href="keflavik-shuttle.html">Keflavik</a>
+   <a href="reykjavik-shuttle.html">Reykjavik</a>
+   <a href="index.html#experiences">Tours</a>
+   <a href="contact.html">Contact</a>
+   <a class="nav-book" href="booking.html">Book Now</a>
+  </nav>
+ </div>
+</header><section class="hero">
+ <div class="hero-content">
+  <div class="eyebrow">Discover West Iceland</div>
+  <h1>Reykholt</h1>
+  <p>Private Transfers To and From Reykholt</p>
+ </div> <svg class="hero-wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0,55 C180,115 350,105 520,65 C700,20 850,20 1030,65 C1190,105 1320,100 1440,55 L1440,120 L0,120 Z"></path>
+ </svg>
+</section><section class="intro">
+ <div class="container">
+  <div class="eyebrow">Your Journey, Our Drive</div>
+  <h2 class="section-title">Travel to Historic Reykholt</h2>
+  <p class="intro-copy">
+   Discover Reykholt, one of Iceland's remarkable historic places and the former home of medieval writer Snorri Sturluson. Explore its cultural heritage, historic Snorralaug pool and peaceful surroundings in West Iceland. Enjoy a comfortable private transfer with Iceland Transfer.
+  </p>  <div class="route-summary">
+   <div class="summary-item"><strong>3</strong>Available Routes</div>
+   <div class="summary-item"><strong>151 km</strong>Longest Listed Route</div>
+   <div class="summary-item"><strong>€272</strong>Starting Route Fare</div>
+  </div>
+ </div>
+</section><section class="routes-section">
+ <div class="container">
+  <div class="routes-heading">
+   <div class="eyebrow">Private Transportation</div>
+   <h2 class="section-title">Transfers from Reykholt</h2>
+   <p class="intro-copy">Choose your destination and travel comfortably with a private vehicle and professional service.</p>
+  </div>  <div class="routes-grid">   <article class="route-card">
+    <img class="route-image" src="images/Keflavik-Airport.jpg" alt="Keflavik International Airport">
+    <div class="route-body">
+     <h3>Keflavík Airport</h3>
+     <p class="route-description">Private transfer from Reykholt to Keflavík International Airport.</p>
+     <div class="route-meta">
+      <span>📍 151 km</span>
+      <span>◷ 1h 58m</span>
+     </div>
+     <div class="price-title">Vehicle Prices</div>
+     <div class="price-row"><span>Private Standard</span><strong class="unavailable">Unavailable</strong></div>
+     <div class="price-row"><span>Private Comfort</span><strong>€391</strong></div>
+     <div class="price-row"><span>Private SUV</span><strong>€438</strong></div>
+     <div class="price-row"><span>Private Van</span><strong>€542</strong></div>
+     <a class="book-button" href="booking.html?routeOrigin=Reykholt&routeDestination=Keflavik%2FKEF%20Airport">Book This Transfer</a>
+    </div>
+   </article>   <article class="route-card">
+    <img class="route-image" src="images/Reykjavik.jpg" alt="Reykjavik city">
+    <div class="route-body">
+     <h3>Reykjavík</h3>
+     <p class="route-description">Private transfer from Reykholt to Reykjavík city and its surrounding areas.</p>
+     <div class="route-meta">
+      <span>📍 108 km</span>
+      <span>◷ 1h 29m</span>
+     </div>
+     <div class="price-title">Vehicle Prices</div>
+     <div class="price-row"><span>Private Standard</span><strong class="unavailable">Unavailable</strong></div>
+     <div class="price-row"><span>Private Comfort</span><strong>€277</strong></div>
+     <div class="price-row"><span>Private SUV</span><strong>€309</strong></div>
+     <div class="price-row"><span>Private Van</span><strong>€385</strong></div>
+     <a class="book-button" href="booking.html?routeOrigin=Reykholt&routeDestination=Reykjavik">Book This Transfer</a>
+    </div>
+   </article>   <article class="route-card">
+    <img class="route-image" src="images/Skarfabakki-Harbour.jpg" alt="Skarfabakki Harbour">
+    <div class="route-body">
+     <h3>Skarfabakki Harbour</h3>
+     <p class="route-description">Private transfer from Reykholt to Skarfabakki cruise ship harbour.</p>
+     <div class="route-meta">
+      <span>📍 106 km</span>
+      <span>◷ 1h 26m</span>
+     </div>
+     <div class="price-title">Vehicle Prices</div>
+     <div class="price-row"><span>Private Standard</span><strong class="unavailable">Unavailable</strong></div>
+     <div class="price-row"><span>Private Comfort</span><strong>€272</strong></div>
+     <div class="price-row"><span>Private SUV</span><strong>€303</strong></div>
+     <div class="price-row"><span>Private Van</span><strong>€378</strong></div>
+     <a class="book-button" href="booking.html?routeOrigin=Reykholt&routeDestination=Skarfabakki%20Harbour">Book This Transfer</a>
+    </div>
+   </article>  </div>
+ </div>
+</section><section class="cta">
+ <div class="cta-content">
+  <h2>Your Iceland Journey Starts Here</h2>
+  <p>Travel with comfort, reliability and a private transfer service tailored to your journey.</p>
+  <a href="booking.html">Book Your Transfer</a>
+ </div>
+</section><section class="site-directory" id="site-directory" aria-label="Explore all website pages"><div class="site-directory-inner">
+<div class="site-directory-heading"><div><span class="site-directory-kicker">ICELAND TRANSFER · EXPLORE</span><h2>Explore All Pages</h2><p class="site-directory-intro">Browse all destinations and information pages across Iceland.</p></div></div>
+<div class="site-directory-groups">
+<div class="site-directory-group"><h3>Main Pages</h3>
+<a href="index.html">Home</a>
+<a href="about.html">About Us</a>
+<a href="transfers.html">Transfers</a>
+<a href="airport-transportation.html">Airport Transportation</a>
+<a href="keflavik-shuttle.html">Keflavík Shuttle</a>
+<a href="reykjavik-shuttle.html">Reykjavík Shuttle</a>
+<a href="contact.html">Contact</a>
+</div>
+<div class="site-directory-group"><h3>Reykjavík & Nearby</h3>
+<a href="reykjavik-shuttle.html">Reykjavík Shuttle</a>
+<a href="keflavik-shuttle.html">Keflavík Shuttle</a>
+<a href="blue-lagoon.html">Blue Lagoon</a>
+<a href="sky-lagoon.html">Sky Lagoon</a>
+<a href="skarfabakki-harbour.html">Skarfabakki Harbour</a>
+<a href="hanfnarfjordur.html">Hafnarfjörður</a>
+<a href="gardabaer.html">Garðabær</a>
+<a href="mosfellsbaer.html">Mosfellsbær</a>
+<a href="hvammsvik.html">Hvammsvík</a>
+</div>
+<div class="site-directory-group"><h3>South Iceland</h3>
+<a href="selfoss.html">Selfoss</a>
+<a href="hveragerdi.html">Hveragerði</a>
+<a href="fludir.html">Flúðir</a>
+<a href="hella.html">Hella</a>
+<a href="secert-lagoon.html">Secret Lagoon</a>
+<a href="vik-i-myrdal.html">Vík í Mýrdal</a>
+<a href="reynisfjara-beach.html">Reynisfjara Beach</a>
+<a href="fjadrargljufur-canyon.html">Fjaðrárgljúfur Canyon</a>
+<a href="jokulsarlon.html">Jökulsárlón</a>
+<a href="hofn.html">Höfn</a>
+<a href="vestrahorn.html">Vestrahorn</a>
+<a href="landeyjahofn.html">Landeyjahöfn</a>
+<a href="landmannalaugar.html">Landmannalaugar</a>
+</div>
+<div class="site-directory-group"><h3>West Iceland & Westfjords</h3>
+<a href="akranes.html">Akranes</a>
+<a href="borgarnes.html">Borgarnes</a>
+<a href="reykholt.html">Reykholt</a>
+<a href="husafell.html">Húsafell</a>
+<a href="glymur-waterfall.html">Glymur Waterfall</a>
+<a href="grundarfjordur.html">Grundarfjörður</a>
+<a href="olafsvik.html">Ólafsvík</a>
+<a href="isafjordur.html">Ísafjörður</a>
+</div>
+<div class="site-directory-group"><h3>North Iceland</h3>
+<a href="blonduos.html">Blönduós</a>
+<a href="akureyri.html">Akureyri</a>
+<a href="godafoss.html">Goðafoss</a>
+<a href="lake-myvatn.html">Lake Mývatn</a>
+<a href="husavik.html">Húsavík</a>
+<a href="asbyrgi.html">Ásbyrgi</a>
+<a href="dettifoss.html">Dettifoss</a>
+</div>
+<div class="site-directory-group"><h3>East Iceland</h3>
+<a href="egilsstadir.html">Egilsstaðir</a>
+<a href="fjarabyggd.html">Fjarðabyggð</a>
+<a href="breiddalsvik.html">Breiðdalsvík</a>
+<a href="studlagil-canyon.html">Stuðlagil Canyon</a>
+</div>
+<div class="site-directory-group"><h3>Other Destinations</h3>
+<a href="gullfoss.html">Gullfoss</a>
+<a href="thingvellir.html">Þingvellir</a>
+</div>
+</div></div></section>
+<footer>
+ <div class="footer-grid">  <div class="footer-about">
+   <img class="footer-logo" src="images/logo.jpg" alt="Iceland Transfer">
+   <p>Your journey, our drive. Discover Iceland with comfortable private transfers and reliable transportation services.</p>
+  </div>  <div class="footer-column">
+   <h4>Quick Links</h4>
+   <a href="index.html">Home</a>
+   <a href="about.html">About Us</a>
+   <a href="transfers.html">Transfers</a>
+   <a href="airport-transportation.html">Airport Transportation</a>
+   <a href="contact.html">Contact</a>
+  </div>  <div class="footer-column">
+   <h4>Popular Destinations</h4>
+   <a href="reykjavik-shuttle.html">Reykjavík</a>
+   <a href="keflavik-shuttle.html">Keflavík Airport</a>
+   <a href="blue-lagoon.html">Blue Lagoon</a>
+   <a href="gullfoss.html">Gullfoss</a>
+   <a href="thingvellir.html">Þingvellir</a>
+   <a href="reykholt.html">Reykholt</a>
+  </div>  <div class="footer-column">
+   <h4>Explore Iceland</h4>
+   <a href="index.html#experiences">Northern Lights</a>
+   <a href="index.html#experiences">Golden Circle Tour</a>
+   <a href="index.html#experiences">South Coast Tour</a>
+   <a href="booking.html">Book Now</a>
+  </div> </div> <div class="footer-bottom">
+  © 2026 Iceland Transfer. All rights reserved.
+ </div>
+</footer><script>
+const menuToggle=document.getElementById('menuToggle');
+const mainNav=document.getElementById('mainNav');
+
+menuToggle.addEventListener('click',()=>{
+ mainNav.classList.toggle('open');
+ menuToggle.textContent=mainNav.classList.contains('open')?'✕':'☰';
+});
+
+document.querySelectorAll('#mainNav a').forEach(link=>{
+ link.addEventListener('click',()=>{
+  mainNav.classList.remove('open');
+  menuToggle.textContent='☰';
+ });
+});
+</script><a class="site-directory-shortcut" href="#site-directory" aria-label="Explore all pages">Explore All Pages</a>
+</body>
+</html>

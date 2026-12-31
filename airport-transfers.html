@@ -1,0 +1,246 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Airport Transfers | ICELAND TRANSFER</title>
+
+<meta name="description" content="Book a private airport transfer between Keflavík International Airport and Reykjavík with ICELAND TRANSFER.">
+
+<link rel="stylesheet" href="css/tours.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<script defer src="js/airport.js"></script>
+<script defer src="js/site.js"></script>
+
+</head><body><main><!-- Hero Section -->
+<section class="detail-hero" style="--hero:url('images/airport-transfer.jpg')">
+    <div class="container">
+        <span class="eyebrow">PRIVATE DOOR-TO-DOOR SERVICE</span>
+        <h1>Arrive relaxed.<br>Travel comfortably.</h1>
+        <p>Private transfers between Keflavík International Airport and Reykjavík.</p>
+    </div>
+</section>
+
+<!-- Vehicle Prices -->
+<section class="section">
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="eyebrow">OUR VEHICLES</span>
+            <h2>Vehicle categories & fixed prices</h2>
+            <p>
+                All prices are per private vehicle for your group. Round trips are charged at twice the one-way rate; no discounts are applied.
+            </p>
+        </div>
+
+        <div class="airport-price-wrap">
+
+            <table class="airport-price-table">
+
+                <thead>
+                    <tr>
+                        <th>Vehicle</th>
+                        <th>Passengers</th>
+                        <th>Luggage</th>
+                        <th>One Way</th>
+                        <th>Round Trip</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Sedan</td>
+                        <td>1–3</td>
+                        <td>3 bags</td>
+                        <td>€105</td>
+                        <td>€210</td>
+                    </tr>
+
+                    <tr>
+                        <td>Electric</td>
+                        <td>1–3</td>
+                        <td>3 bags</td>
+                        <td>€110</td>
+                        <td>€220</td>
+                    </tr>
+
+                    <tr>
+                        <td>SUV</td>
+                        <td>1–4</td>
+                        <td>4 bags</td>
+                        <td>€115</td>
+                        <td>€230</td>
+                    </tr>
+
+                    <tr>
+                        <td>Mini Van</td>
+                        <td>5–6</td>
+                        <td>6 bags</td>
+                        <td>€140</td>
+                        <td>€280</td>
+                    </tr>
+
+                    <tr>
+                        <td>Van</td>
+                        <td>7–8</td>
+                        <td>8 bags</td>
+                        <td>€145</td>
+                        <td>€290</td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- Booking Form -->
+<section class="section cream-band">
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="eyebrow">RESERVE YOUR TRANSFER</span>
+            <h2>Tell us about your journey</h2>
+            <p>
+                Round trips are calculated at the standard one-way rate for each journey. No promotional discounts are offered.
+            </p>
+        </div>
+
+        <form class="form-shell" id="airportForm">
+
+            <div class="form-grid">
+
+                <label>
+                    Direction
+                    <select name="direction" required>
+                        <option value="KEF to Reykjavík">KEF Airport → Reykjavík</option>
+                        <option value="Reykjavík to KEF">Reykjavík → KEF Airport</option>
+                    </select>
+                </label>
+
+                <label>
+                    Trip type
+                    <select name="tripType">
+                        <option value="one-way">One way</option>
+                        <option value="round-trip">Round trip</option>
+                    </select>
+                </label>
+
+                <label>
+                    Date
+                    <input type="date" name="date" required>
+                </label>
+
+                <label>
+                    Pickup time
+                    <input type="time" name="time" required>
+                </label>
+
+                <label>
+                    Passengers
+                    <select name="passengers">
+                        <option>1</option>
+                        <option>2</option>
+                        <option>3</option>
+                        <option>4</option>
+                        <option>5</option>
+                        <option>6</option>
+                        <option>7</option>
+                        <option>8</option>
+                    </select>
+                </label>
+
+                <label>
+                    Luggage
+                    <select name="luggage">
+                        <option>1</option>
+                        <option selected>2</option>
+                        <option>3</option>
+                        <option>4</option>
+                        <option>5</option>
+                        <option>6</option>
+                        <option>7</option>
+                        <option>8</option>
+                    </select>
+                </label>
+
+                <label>
+                    Vehicle
+                    <select name="vehicle" id="airportVehicle">
+                        <option value="sedan">Sedan</option>
+                        <option value="electric">Electric</option>
+                        <option value="suv">SUV</option>
+                        <option value="minivan">Mini Van</option>
+                        <option value="van">Van</option>
+                    </select>
+                </label>
+
+                <label>
+                    Hotel / address
+                    <input name="address" placeholder="Full pickup or drop-off address" required>
+                </label>
+
+                <label>
+                    Arrival flight number
+                    <input name="flight" placeholder="e.g. FI 614">
+                </label>
+
+                <label class="return-field">
+                    Return date
+                    <input type="date" name="returnDate">
+                </label>
+
+                <label class="return-field">
+                    Return pickup time
+                    <input type="time" name="returnTime">
+                </label>
+
+                <label class="return-field">
+                    Return hotel / address
+                    <input name="returnAddress" placeholder="Same address unless changed">
+                </label>
+
+                <label class="return-field">
+                    Departure flight number
+                    <input name="returnFlight" placeholder="e.g. FI 615">
+                </label>
+
+                <label>
+                    Your name
+                    <input name="name" required>
+                </label>
+
+                <label>
+                    Email
+                    <input type="email" name="email" required>
+                </label>
+
+                <label>
+                    Phone
+                    <input type="tel" name="phone" required>
+                </label>
+
+            </div>
+
+            <div class="total-line">
+                <span>Estimated total</span>
+                <strong id="airportTotal">€105</strong>
+            </div>
+
+            <button class="button" type="submit">
+                Send transfer request →
+            </button>
+
+            <div class="status" id="airportStatus"></div>
+
+        </form>
+
+    </div>
+</section>
+
+</main></body>
+</html>

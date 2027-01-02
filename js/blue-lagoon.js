@@ -1,1 +1,162 @@
-(()=>{const base={sedan:105,suv:115,electric:115,minivan:135,van:140},caps={sedan:3,suv:4,electric:3,minivan:6,van:8},names={sedan:'Sedan',suv:'SUV',electric:'Electric',minivan:'Mini Van',van:'Van'};const money=n=>'€'+Math.round(n);const grid=document.getElementById('lagoonFleet');grid.innerHTML=Object.keys(base).map(k=>`<article class="fleet-card"><h3>${names[k]}</h3><p>Up to ${caps[k]} passengers</p><strong style="font:500 30px Georgia;color:#293c2e">${money(base[k])}</strong><p>One way · per vehicle</p></article>`).join('');const f=document.getElementById('lagoonForm'),total=document.getElementById('lagoonTotal'),refresh=()=>{const v=f.elements.vehicle.value;total.textContent=money(base[v]*(f.elements.tripType.value==='round-trip'?2:1));};f.addEventListener('change',refresh);refresh();f.addEventListener('submit',async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f)),s=document.getElementById('lagoonStatus');if(Number(d.passengers)>caps[d.vehicle]){s.textContent=`${names[d.vehicle]} seats up to ${caps[d.vehicle]} passengers.`;return;}s.textContent='Sending request…';try{const r=await fetch(`${window.IT_API_BASE||'https://iceland-transfer-api.onrender.com/api'}/tour-bookings`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tourId:'blue-lagoon-transfer',tourName:'Blue Lagoon Private Transfer',tourType:'transfer',startDate:d.date,startTime:d.time,passengers:Number(d.passengers),vehicleType:d.vehicle,pickupAddress:d.address,transferDirection:`${d.origin} to Blue Lagoon`,tripType:d.tripType,customer:{name:d.name,email:d.email,phone:d.phone},notes:`Flight: ${d.flight||'N/A'}`,totalPrice:Number(total.textContent.replace(/[^0-9.]/g,''))})});const j=await r.json();if(!r.ok)throw Error(j.error||'Request failed');s.textContent=`Request received. Reference: ${j.booking?.booking_reference||'received'}. Our team will contact you.`;f.reset();refresh();}catch(err){s.textContent=`Online request failed: ${err.message}. Please contact us by WhatsApp.`;}});})();
+(() => {
+    const base = {
+        sedan: 105,
+        suv: 115,
+        electric: 115,
+        minivan: 135,
+        van: 140
+    };
+
+    const caps = {
+        sedan: 3,
+        suv: 4,
+        electric: 3,
+        minivan: 6,
+        van: 8
+    };
+
+    const names = {
+        sedan: 'Sedan',
+        suv: 'SUV',
+        electric: 'Electric',
+        minivan: 'Mini Van',
+        van: 'Van'
+    };
+
+    const money = n => '€' + Math.round(n);
+
+    const grid = document.getElementById('lagoonFleet');
+    const form = document.getElementById('lagoonForm');
+    const total = document.getElementById('lagoonTotal');
+    const status = document.getElementById('lagoonStatus');
+
+    if (!grid || !form || !total || !status) {
+        console.error('Blue Lagoon: Required page elements are missing.');
+        return;
+    }
+
+    grid.innerHTML = Object.keys(base).map(key => `
+        <article class="fleet-card">
+            <h3>${names[key]}</h3>
+            <p>Up to ${caps[key]} passengers</p>
+            <strong style="font:500 30px Georgia;color:#293c2e">
+                ${money(base[key])}
+            </strong>
+            <p>One way · per vehicle</p>
+        </article>
+    `).join('');
+
+    const refresh = () => {
+        const vehicle = form.elements.vehicle.value;
+        const tripType = form.elements.tripType.value;
+
+        if (!base[vehicle]) return;
+
+        total.textContent = money(
+            base[vehicle] * (tripType === 'round-trip' ? 2 : 1)
+        );
+    };
+
+    form.addEventListener('change', refresh);
+    refresh();
+
+    form.addEventListener('submit', async event => {
+        event.preventDefault();
+
+        const data = Object.fromEntries(new FormData(form));
+        const submitButton = form.querySelector('[type="submit"]');
+
+        if (submitButton?.disabled) return;
+
+        if (!caps[data.vehicle]) {
+            status.textContent = 'Please select a valid vehicle.';
+            return;
+        }
+
+        if (Number(data.passengers) > caps[data.vehicle]) {
+            status.textContent =
+                `${names[data.vehicle]} seats up to ${caps[data.vehicle]} passengers.`;
+            return;
+        }
+
+        if (Number(data.passengers) < 1) {
+            status.textContent = 'Please select a valid passenger count.';
+            return;
+        }
+
+        if (!data.name || !data.email || !data.phone) {
+            status.textContent = 'Please complete your contact details.';
+            return;
+        }
+
+        status.textContent = 'Sending request…';
+
+        if (submitButton) submitButton.disabled = true;
+
+        try {
+            const response = await fetch(
+                `${window.IT_API_BASE || 'https://iceland-transfer-api-final.onrender.com/api'}/tour-bookings`,
+                {
+                    method: 'POST',
+
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+
+                    body: JSON.stringify({
+                        tourId: 'blue-lagoon-transfer',
+                        tourName: 'Blue Lagoon Private Transfer',
+                        tourType: 'transfer',
+
+                        startDate: data.date,
+                        startTime: data.time,
+
+                        passengers: Number(data.passengers),
+                        vehicleType: data.vehicle,
+
+                        pickupAddress: data.address,
+
+                        transferDirection:
+                            `${data.origin} to Blue Lagoon`,
+
+                        tripType: data.tripType,
+
+                        customer: {
+                            name: data.name,
+                            email: data.email,
+                            phone: data.phone
+                        },
+
+                        notes: `Flight: ${data.flight || 'N/A'}`
+                    })
+                }
+            );
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    result.error || 'Request could not be completed.'
+                );
+            }
+
+            const reference =
+                result.booking?.booking_reference ||
+                result.booking_reference ||
+                'received';
+
+            status.textContent =
+                `Request received successfully! Reference: ${reference}. Our team will contact you.`;
+
+            form.reset();
+            refresh();
+
+        } catch (error) {
+            status.textContent =
+                `Online request failed: ${error.message}. Please contact us by WhatsApp.`;
+
+        } finally {
+            if (submitButton) submitButton.disabled = false;
+        }
+    });
+})();

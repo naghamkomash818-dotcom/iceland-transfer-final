@@ -95,7 +95,7 @@
 
     status.textContent = 'Sending request…';
     try {
-      const response = await fetch(`${window.IT_API_BASE || 'https://iceland-transfer-api.onrender.com/api'}/tour-bookings`, {
+      const response = await fetch(`${window.IT_API_BASE || 'https://iceland-transfer-api-final.onrender.com/api'}/tour-bookings`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
